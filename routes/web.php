@@ -6,6 +6,10 @@ Route::get('/', function () {
     return view('landing_page');
 });
 
+Route::get('/login', function () {
+    return view('login');
+});
+
 Route::get('/register', function () {
     return view('register');
 });

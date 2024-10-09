@@ -5,10 +5,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         @vite(['resources/css/app.css','resources/js/app.js'])
         <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-        <title>PBKK D FP Abisun</title>
+        <title>Information Security D Abisun</title>
 
     </head>
     <body class="h-full">
+        <x-navbar></x-navbar>
         <div class="min-h-full">
             <main>
             <div class="mx-auto max-w-full px-4 py-6 sm:px-6 lg:px-8">
