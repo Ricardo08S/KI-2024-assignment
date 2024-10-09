@@ -8,14 +8,15 @@
         <title>Information Security D Abisun</title>
 
     </head>
-    <body class="h-full">
-        <x-navbar></x-navbar>
-        <div class="min-h-full">
-            <main>
-            <div class="mx-auto max-w-full px-4 py-6 sm:px-6 lg:px-8">
+    <body class="flex flex-col min-h-screen">
+    <x-navbar></x-navbar>
+    <div class="flex-grow">
+        <main>
+            <div class="mx-auto max-w-full">
                 {{ $slot }}
             </div>
-            </main>
-        </div>  
+        </main>
+    </div>
+    <x-footer></x-footer>
     </body>
 </html>
