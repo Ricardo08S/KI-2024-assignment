@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        {{-- <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg relative">
                 <button onclick="document.getElementById('logged-in-message').style.display='none'" class="absolute top-2 right-2 text-green-500 hover:text-green-700">
                     &times;
@@ -17,7 +17,7 @@
             setTimeout(function() {
                 document.getElementById('logged-in-message').style.display = 'none';
             }, 2000);
-        </script>
+        </script> --}}
 
     
     <!-- Main modal -->
@@ -35,8 +35,16 @@
                 <form action="#">
                     <div class="">
                         <div class="mb-2">
-                            <label for="name" class="block mb-2 text-sm font-medium text-gray-900">Full Name</label>
-                            <input type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type Full Name" required="" autocomplete="off">
+                            <label for="name" class="block mb-2 text-sm font-medium text-gray-900">First Name</label>
+                            <input type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type First Name" required="" autocomplete="off">
+                        </div>
+                        <div class="mb-2">
+                            <label for="name" class="block mb-2 text-sm font-medium text-gray-900">Last Name</label>
+                            <input type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type Last Name" required="" autocomplete="off">
+                        </div>
+                        <div class="mb-2">
+                            <label for="name" class="block mb-2 text-sm font-medium text-gray-900">NIK</label>
+                            <input type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type NIK" required="" autocomplete="off">
                         </div>
                         <div class="mb-2">
                             <label for="dropzone-idCard" class="block mb-2 text-sm font-medium text-gray-900">ID Card</label>
@@ -84,9 +92,9 @@
                             </div> 
                         </div>
                     </div>
-                    <button type="submit" class="text-white ml-auto inline-flex items-center bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
-                        <svg class="mr-1 -ml-1 w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
-                        Update Profile
+                    <button type="submit" class="text-white mt-2.5 ml-auto inline-flex items-center bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
+                        {{-- <svg class="mr-1 -ml-1 w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"></path></svg> --}}
+                        Submit
                     </button>
                 </form>
             </div>
