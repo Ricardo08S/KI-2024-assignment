@@ -14,6 +14,11 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                'dark-main': '#3d405b',
+                'accent': '#e07a5f',
+                'neutral': '#f4f1de'
+            }
         },
     },
 

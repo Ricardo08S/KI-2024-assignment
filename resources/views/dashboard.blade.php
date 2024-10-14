@@ -68,7 +68,7 @@
                                         <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or drag and drop</p>
                                         <p class="text-xs text-gray-500">PDF, DOC/DOCX, or XLS/XLSX </p>
                                     </div>
-                                    <input id="dropzone-document" type="file" class="hidden" accept=".pdf .doc .docx .xls .xlsx" />
+                                    <input id="dropzone-document" type="file" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx" />
                                 </label>
                             </div> 
                         </div>
