@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\FileEncryptionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -9,6 +10,9 @@ Route::get('/', function () {
 
 Route::get('/dashboard', function () {
     return view('dashboard');
+    Route::get('/home/profile', [FileEncryptionController::class, 'profile'])->middleware(['auth'])->name('profile');
+    Route::get('/home/download', [FileEncryptionController::class, 'downloadPage'])->middleware(['auth'])->name('download');
+    Route::get('/download/{algo}/{type}/{id}', [FileEncryptionController::class, 'download'])->middleware(['auth']);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -20,4 +24,6 @@ Route::get('/upload', function () {
     return view('upload');
 });
 
-require __DIR__.'/auth.php';
+
+
+require __DIR__ . '/auth.php';

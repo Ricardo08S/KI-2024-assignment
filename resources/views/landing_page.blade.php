@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layout>
     <section
         class="bg-center bg-[url('https://secom.co.id/wp-content/uploads/2024/05/SECOM-Blog-89-Header.jpg')] bg-gray-700 bg-blend-multiply">
         <div class="px-4 mx-auto max-w-screen-xl text-center py-24 lg:py-56">
@@ -27,4 +27,4 @@
             </div>
         </div>
     </section>
-</x-app-layout>
+</x-layout>

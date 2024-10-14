@@ -1,28 +1,24 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
-
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg relative">
-                <button onclick="document.getElementById('logged-in-message').style.display='none'" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800">
+                <button onclick="document.getElementById('logged-in-message').style.display='none'" class="absolute top-2 right-2 text-green-500 hover:text-green-700">
                     &times;
                 </button>
-
-                <div id="logged-in-message" class="p-6 text-gray-900 dark:text-gray-100">
+        
+                <div id="logged-in-message" class="p-6 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300 rounded-lg">
                     {{ __("You're logged in!") }}
                 </div>
             </div>
         </div>
-        {{-- <!-- Modal toggle -->
-    <div class="flex justify-center m-5">
-        <button id="defaultModalButton" data-modal-target="defaultModal" data-modal-toggle="defaultModal" class="block text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center" type="button">
-        Add product
-        </button>
-    </div> --}}
+        
+        <script>
+            // Automatically hide the pop-up after 5 seconds
+            setTimeout(function() {
+                document.getElementById('logged-in-message').style.display = 'none';
+            }, 2000);
+        </script>
+
     
     <!-- Main modal -->
     <div class="flex justify-center items-center w-full h-modal mx-auto md:h-full">

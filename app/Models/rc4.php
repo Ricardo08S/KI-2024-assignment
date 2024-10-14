@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class rc4 extends Model
+{
+    use HasFactory;
+    
+    protected $table = 'rc4s';
+
+    protected $fillable = [
+        'fullname',
+        'id_card',
+        'document',
+        'video',
+        'key',
+        'user_id'
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+}
