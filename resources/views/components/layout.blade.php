@@ -9,7 +9,6 @@
 
     </head>
     <body class="flex flex-col min-h-screen">
-    <x-navbar></x-navbar>
     <div class="flex-grow">
         <main>
             <div class="mx-auto max-w-full">

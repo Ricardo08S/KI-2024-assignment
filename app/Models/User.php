@@ -45,4 +45,21 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function aesFile()
+    {
+        return $this->hasOne(Aes::class);
+    }
+
+    // Relasi dengan model DES (One-to-One)
+    public function desFile()
+    {
+        return $this->hasOne(Des::class);
+    }
+
+    // Relasi dengan model RC4 (One-to-One)
+    public function rc4File()
+    {
+        return $this->hasOne(Rc4::class);
+    }
 }
