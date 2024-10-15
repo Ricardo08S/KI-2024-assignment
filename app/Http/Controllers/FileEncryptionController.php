@@ -21,7 +21,7 @@ class FileEncryptionController extends Controller
     $des = Des::where('user_id', Auth::user()->id)->first();
     $rc4 = Rc4::where('user_id', Auth::user()->id)->first();
 
-    // Decrypt first_name and last_name for AES, DES, and RC4
+    // Decrypt first_name and last_name for AES
     $decrypted_aes_fullname = $aes ? $this->AESdecrypt($aes->first_name, hex2bin($aes->key), hex2bin($aes->iv)) . ' ' . $this->AESdecrypt($aes->last_name, hex2bin($aes->key), hex2bin($aes->iv)) : null;
     // Check if biodata is complete
     $is_biodata_complete = $aes || $des || $rc4;
@@ -300,31 +300,59 @@ class FileEncryptionController extends Controller
         return bin2hex($cipher);
     }
 
-    // Download encrypted files
-    public function download($algo, $type, $id)
+    // DES decryption method
+    public function Desdecrypt($ciphertext, $key, $iv)
     {
-        $model = null;
-        $file_column = null;
+        // Split the ciphertext and IV if they were combined with "::"
+        list($ciphertext, $iv) = explode("::", $ciphertext);
 
-        // Determine model and file type
-        if ($algo == 'aes') {
-            $model = Aes::findOrFail($id);
-        } elseif ($algo == 'des') {
-            $model = Des::findOrFail($id);
-        } elseif ($algo == 'rc4') {
-            $model = Rc4::findOrFail($id);
-        }
-
-        // Determine the file column based on type
-        if ($type == 'id_card') {
-            $file_column = 'id_card';
-        } elseif ($type == 'document') {
-            $file_column = 'document_file';
-        } elseif ($type == 'video') {
-            $file_column = 'video_file';
-        }
-
-        $file_path = storage_path('app/public/' . $type . '/' . $model->$file_column);
-        return response()->download($file_path);
+        // Perform decryption
+        return openssl_decrypt($ciphertext, 'des-cbc', $key, 0, hex2bin($iv));
     }
+
+
+    // Download encrypted files
+    // Download encrypted files and decrypt before sending
+public function download($algo, $type, $id)
+{
+    $model = null;
+    $file_column = null;
+
+    // Determine model and file type
+    if ($algo == 'aes') {
+        $model = Aes::findOrFail($id);
+    } elseif ($algo == 'des') {
+        $model = Des::findOrFail($id);
+    } elseif ($algo == 'rc4') {
+        $model = Rc4::findOrFail($id);
+    }
+
+    // Determine the file column based on type
+    if ($type == 'id_card') {
+        $file_column = 'id_card';
+    } elseif ($type == 'document') {
+        $file_column = 'document_file';
+    } elseif ($type == 'video') {
+        $file_column = 'video_file';
+    }
+
+    $file_path = storage_path('app/public/' . $type . '/' . $model->$file_column);
+
+    // Decrypt the file content before downloading
+    $decrypted_content = null;
+    if ($algo == 'aes') {
+        $decrypted_content = $this->AESdecrypt(file_get_contents($file_path), hex2bin($model->key), hex2bin($model->iv));
+    } elseif ($algo == 'des') {
+        $decrypted_content = $this->Desdecrypt(file_get_contents($file_path), hex2bin($model->key), hex2bin($model->iv));
+    } elseif ($algo == 'rc4') {
+        $decrypted_content = $this->Rc4decrypt(file_get_contents($file_path), $model->key);
+    }
+
+    // Save the decrypted content to a temporary file for download
+    $temp_path = storage_path('app/public/' . $model->$file_column);
+    file_put_contents($temp_path, $decrypted_content);
+
+    return response()->download($temp_path);
+}
+
 }
