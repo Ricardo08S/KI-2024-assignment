@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('document_file');
             $table->string('video_file');
             $table->string('key');
+            $table->string('iv');
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
