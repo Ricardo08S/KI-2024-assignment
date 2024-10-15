@@ -160,80 +160,89 @@ class FileEncryptionController extends Controller
             'document_file' => 'mimes:pdf,doc,docx,xls,xlsx|nullable',
             'video_file' => 'mimes:mp4,mov,avi|nullable',
         ]);
-
+    
         // Retrieve existing records
         $aes = Aes::where('user_id', Auth::user()->id)->firstOrFail();
         $des = Des::where('user_id', Auth::user()->id)->firstOrFail();
         $rc4 = Rc4::where('user_id', Auth::user()->id)->firstOrFail();
-
+    
         // Encrypt and update first_name, last_name, and nik
-        $fullname = $request->first_name . ' ' . $request->last_name;
-
-        $fullname_aes = $this->AESencrypt($fullname, 0, hex2bin($aes->key), hex2bin($aes->iv));
-        $fullname_des = $this->Desencrypt($fullname, hex2bin($des->key), hex2bin($des->iv));
-        $fullname_rc4 = $this->Rc4encrypt($fullname, $rc4->key);
-
+        $first_name_aes = $this->AESencrypt($request->first_name, 0, hex2bin($aes->key), hex2bin($aes->iv));
+        $last_name_aes = $this->AESencrypt($request->last_name, 0, hex2bin($aes->key), hex2bin($aes->iv));
         $nik_aes = $this->AESencrypt($request->nik, 0, hex2bin($aes->key), hex2bin($aes->iv));
+    
+        $first_name_des = $this->Desencrypt($request->first_name, hex2bin($des->key), hex2bin($des->iv));
+        $last_name_des = $this->Desencrypt($request->last_name, hex2bin($des->key), hex2bin($des->iv));
         $nik_des = $this->Desencrypt($request->nik, hex2bin($des->key), hex2bin($des->iv));
+    
+        $first_name_rc4 = $this->Rc4encrypt($request->first_name, $rc4->key);
+        $last_name_rc4 = $this->Rc4encrypt($request->last_name, $rc4->key);
         $nik_rc4 = $this->Rc4encrypt($request->nik, $rc4->key);
-
-        $aes->first_name = $fullname_aes;
-        $des->first_name = $fullname_des;
-        $rc4->first_name = $fullname_rc4;
-
+    
+        // Update the encrypted data in the database
+        $aes->first_name = $first_name_aes;
+        $aes->last_name = $last_name_aes;
         $aes->nik = $nik_aes;
+    
+        $des->first_name = $first_name_des;
+        $des->last_name = $last_name_des;
         $des->nik = $nik_des;
+    
+        $rc4->first_name = $first_name_rc4;
+        $rc4->last_name = $last_name_rc4;
         $rc4->nik = $nik_rc4;
-
+    
         // Update files if provided
         if ($request->hasFile('id_card')) {
             $id_card_file = $request->file('id_card');
             $id_card_new = date('ymdhis') . "." . $id_card_file->extension();
             $id_card_file->storeAs('public/id-card', $id_card_new);
-
+    
             $this->AESencrypt(storage_path('app/public/id-card/' . $id_card_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
             $this->Desencrypt(storage_path('app/public/id-card/' . $id_card_new), hex2bin($des->key), hex2bin($des->iv));
             $this->Rc4encrypt(storage_path('app/public/id-card/' . $id_card_new), $rc4->key);
-
+    
             $aes->id_card = $id_card_new;
             $des->id_card = $id_card_new;
             $rc4->id_card = $id_card_new;
         }
-
+    
         if ($request->hasFile('document_file')) {
             $document_file = $request->file('document_file');
             $document_new = date('ymdhis') . "." . $document_file->extension();
             $document_file->storeAs('public/document', $document_new);
-
+    
             $this->AESencrypt(storage_path('app/public/document/' . $document_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
             $this->Desencrypt(storage_path('app/public/document/' . $document_new), hex2bin($des->key), hex2bin($des->iv));
             $this->Rc4encrypt(storage_path('app/public/document/' . $document_new), $rc4->key);
-
+    
             $aes->document_file = $document_new;
             $des->document_file = $document_new;
             $rc4->document_file = $document_new;
         }
-
+    
         if ($request->hasFile('video_file')) {
             $video_file = $request->file('video_file');
             $video_new = date('ymdhis') . "." . $video_file->extension();
             $video_file->storeAs('public/video', $video_new);
-
+    
             $this->AESencrypt(storage_path('app/public/video/' . $video_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
             $this->Desencrypt(storage_path('app/public/video/' . $video_new), hex2bin($des->key), hex2bin($des->iv));
             $this->Rc4encrypt(storage_path('app/public/video/' . $video_new), $rc4->key);
-
+    
             $aes->video_file = $video_new;
             $des->video_file = $video_new;
             $rc4->video_file = $video_new;
         }
-
+    
+        // Save the updates
         $aes->save();
         $des->save();
         $rc4->save();
-
+    
         return redirect('/dashboard');
     }
+    
 
     // AES encryption using openssl (AES-256-CBC)
     public function AESencrypt($data, $is_file, $key, $iv)
