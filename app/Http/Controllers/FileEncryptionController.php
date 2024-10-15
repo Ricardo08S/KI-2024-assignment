@@ -16,12 +16,20 @@ class FileEncryptionController extends Controller
 {
     // Display dashboard with AES, DES, and RC4 records for the authenticated user
     public function dashboard()
-    {
-        $aes = Aes::where('user_id', Auth::user()->id)->get();
-        $des = Des::where('user_id', Auth::user()->id)->get();
-        $rc4 = Rc4::where('user_id', Auth::user()->id)->get();
-        return view('dashboard', compact('aes', 'des', 'rc4'));
-    }
+{
+    $aes = Aes::where('user_id', Auth::user()->id)->first();
+    $des = Des::where('user_id', Auth::user()->id)->first();
+    $rc4 = Rc4::where('user_id', Auth::user()->id)->first();
+
+    // Decrypt first_name and last_name for AES, DES, and RC4
+    $decrypted_aes_fullname = $aes ? $this->AESdecrypt($aes->first_name, hex2bin($aes->key), hex2bin($aes->iv)) . ' ' . $this->AESdecrypt($aes->last_name, hex2bin($aes->key), hex2bin($aes->iv)) : null;
+    // Check if biodata is complete
+    $is_biodata_complete = $aes || $des || $rc4;
+
+    return view('dashboard', compact('aes', 'des', 'rc4', 'is_biodata_complete', 'decrypted_aes_fullname'));
+}
+
+    
 
     // Display the create form
     public function create()
@@ -76,7 +84,7 @@ class FileEncryptionController extends Controller
         $video_new = date('ymdhis') . "." . $video_file->extension();
 
         // Store the files temporarily
-        $id_card_file->storeAs('public/id-card', $id_card_new);
+        $id_card_file->storeAs('public/id_card', $id_card_new);
         $document_file->storeAs('public/document', $document_new);
         $video_file->storeAs('public/video', $video_new);
 
@@ -103,7 +111,7 @@ class FileEncryptionController extends Controller
         $nik_rc4 = $this->Rc4encrypt($request->nik, $key_rc4);
 
         // Encrypt and store files (same encryption logic applies)
-        $this->AESencrypt(storage_path('app/public/id-card/' . $id_card_new), 1, $key_aes, $iv_aes);
+        $this->AESencrypt(storage_path('app/public/id_card/' . $id_card_new), 1, $key_aes, $iv_aes);
         $this->AESencrypt(storage_path('app/public/document/' . $document_new), 1, $key_aes, $iv_aes);
         $this->AESencrypt(storage_path('app/public/video/' . $video_new), 1, $key_aes, $iv_aes);
 
@@ -196,11 +204,11 @@ class FileEncryptionController extends Controller
         if ($request->hasFile('id_card')) {
             $id_card_file = $request->file('id_card');
             $id_card_new = date('ymdhis') . "." . $id_card_file->extension();
-            $id_card_file->storeAs('public/id-card', $id_card_new);
+            $id_card_file->storeAs('public/id_card', $id_card_new);
     
-            $this->AESencrypt(storage_path('app/public/id-card/' . $id_card_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
-            $this->Desencrypt(storage_path('app/public/id-card/' . $id_card_new), hex2bin($des->key), hex2bin($des->iv));
-            $this->Rc4encrypt(storage_path('app/public/id-card/' . $id_card_new), $rc4->key);
+            $this->AESencrypt(storage_path('app/public/id_card/' . $id_card_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
+            $this->Desencrypt(storage_path('app/public/id_card/' . $id_card_new), hex2bin($des->key), hex2bin($des->iv));
+            $this->Rc4encrypt(storage_path('app/public/id_card/' . $id_card_new), $rc4->key);
     
             $aes->id_card = $id_card_new;
             $des->id_card = $id_card_new;
