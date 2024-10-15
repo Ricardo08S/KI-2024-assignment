@@ -20,15 +20,15 @@
                         class="block py-2 px-3 rounded 
                         {{ Request::is('dashboard') ? 'text-blue-700 bg-blue-700' : 'text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700' }} 
                         md:bg-transparent md:p-0">
-                        Biodata
+                        Dashboard
                     </a>
                 </li>
                 <li>
-                    <a href="/retrieve"
+                    <a href="/biodata"
                         class="block py-2 px-3 rounded 
-                        {{ Request::is('retrieve') ? 'text-blue-700 bg-blue-700' : 'text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700' }} 
+                        {{ Request::is('biodata') ? 'text-blue-700 bg-blue-700' : 'text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700' }} 
                         md:bg-transparent md:p-0">
-                        Retrieve
+                        Biodata
                     </a>
                 </li>
                 <li>

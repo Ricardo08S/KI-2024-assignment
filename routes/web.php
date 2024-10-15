@@ -18,18 +18,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/retrieve', function () {
-    return view('retrieve');
+Route::get('/biodata', function () {
+    return view('biodata');
 
-})->middleware(['auth', 'verified'])->name('retrieve');
+})->middleware(['auth', 'verified'])->name('biodata');
 
 Route::get('/download/{algo}/{type}/{id}', [FileEncryptionController::class, 'download'])->middleware(['auth']);
-
-
-Route::get('/upload', function () {
-    return view('upload');
-});
-
 
 
 require __DIR__ . '/auth.php';
