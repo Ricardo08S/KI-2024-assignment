@@ -9,7 +9,7 @@ class rc4 extends Model
 {
     use HasFactory;
     
-    protected $table = 'rc4s';
+    protected $table = 'rc4';
 
     protected $fillable = [
         'fullname',

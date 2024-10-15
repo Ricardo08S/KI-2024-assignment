@@ -10,9 +10,6 @@ Route::get('/', function () {
 
 Route::get('/dashboard', function () {
     return view('dashboard');
-    Route::get('/home/profile', [FileEncryptionController::class, 'profile'])->middleware(['auth'])->name('profile');
-    Route::get('/home/download', [FileEncryptionController::class, 'downloadPage'])->middleware(['auth'])->name('download');
-    Route::get('/download/{algo}/{type}/{id}', [FileEncryptionController::class, 'download'])->middleware(['auth']);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -23,9 +20,10 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/retrieve', function () {
     return view('retrieve');
-   
+
 })->middleware(['auth', 'verified'])->name('retrieve');
 
+Route::get('/download/{algo}/{type}/{id}', [FileEncryptionController::class, 'download'])->middleware(['auth']);
 
 
 Route::get('/upload', function () {
