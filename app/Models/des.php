@@ -16,8 +16,8 @@ class des extends Model
         'last_name',
         'nik',
         'id_card',
-        'document',
-        'video',
+        'document_file',
+        'video_file',
         'key',
         'iv',
         'user_id'

@@ -16,8 +16,8 @@ class rc4 extends Model
         'last_name',
         'nik',
         'id_card',
-        'document',
-        'video',
+        'document_file',
+        'video_file',
         'key',
         'user_id'
     ];

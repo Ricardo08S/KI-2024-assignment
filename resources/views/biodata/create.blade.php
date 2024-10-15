@@ -17,17 +17,17 @@
                     @csrf
                     <div class="mb-2">
                         <label for="first_name" class="block mb-2 text-sm font-medium text-gray-900">First Name</label>
-                        <input type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type First Name" required="" autocomplete="off">
+                        <input type="text" name="first_name" id="first_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type First Name" required autocomplete="off">
                     </div>
 
                     <div class="mb-2">
                         <label for="last_name" class="block mb-2 text-sm font-medium text-gray-900">Last Name</label>
-                        <input type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type Last Name" required="" autocomplete="off">
+                        <input type="text" name="last_name" id="last_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type Last Name" required autocomplete="off">
                     </div>
 
                     <div class="mb-2">
                         <label for="nik" class="block mb-2 text-sm font-medium text-gray-900">NIK</label>
-                        <input type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type NIK" required="" autocomplete="off">
+                        <input type="text" name="nik" id="nik" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type NIK" required autocomplete="off">
                     </div>
 
                     <!-- ID Card Upload -->
@@ -42,7 +42,7 @@
                                     <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click to upload ID Card</span> or drag and drop</p>
                                     <p class="text-xs text-gray-500">Image files</p>
                                 </div>
-                                <input id="dropzone-idCard" type="file" class="hidden" accept="image/*" />
+                                <input id="dropzone-idCard" name="id_card" type="file" class="hidden" accept="image/*" />
                             </label>
                         </div>
                         <div id="idCard-file-name-wrapper" class="flex items-center bg-gray-100 p-2 rounded-lg mt-2" style="display: none;">
@@ -63,7 +63,7 @@
                                     <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click to upload Document</span> or drag and drop</p>
                                     <p class="text-xs text-gray-500">PDF, DOC/DOCX, or XLS/XLSX</p>
                                 </div>
-                                <input id="dropzone-document" type="file" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx" />
+                                <input id="dropzone-document" name="document_file" type="file" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx" />
                             </label>
                         </div>
                         <div id="document-file-name-wrapper" class="flex items-center bg-gray-100 p-2 rounded-lg mt-2" style="display: none;">
@@ -84,7 +84,7 @@
                                     <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click to upload Video</span> or drag and drop</p>
                                     <p class="text-xs text-gray-500">Video Files</p>
                                 </div>
-                                <input id="dropzone-video" type="file" class="hidden" accept="video/*" />
+                                <input id="dropzone-video" name="video_file" type="file" class="hidden" accept="video/*" />
                             </label>
                         </div>
                         <div id="video-file-name-wrapper" class="flex items-center bg-gray-100 p-2 rounded-lg mt-2" style="display: none;">
