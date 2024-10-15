@@ -14,8 +14,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/biodata/create', [FileEncryptionController::class, 'create'])->name('biodata.create');
     Route::post('/biodata/create', [FileEncryptionController::class, 'store']);
 
-    Route::get('/biodata/update', [FileEncryptionController::class, 'edit'])->name('biodata.update');
-    Route::post('/biodata/update', [FileEncryptionController::class, 'update'])->name('biodata.update.post');
+    Route::get('/biodata/update', [FileEncryptionController::class, 'edit']);
+    Route::post('/biodata/update', [FileEncryptionController::class, 'update']);
 
     Route::get('/download/{algo}/{type}/{id}', [FileEncryptionController::class, 'download'])->name('file.download');
 

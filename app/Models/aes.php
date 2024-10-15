@@ -19,6 +19,7 @@ class aes extends Model
         'document_file',
         'video_file',
         'key',
+        'iv',
         'user_id'
     ];
 
