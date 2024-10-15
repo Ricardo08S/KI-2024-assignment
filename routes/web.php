@@ -18,12 +18,21 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// Redirect /biodata to /biodata/create
 Route::get('/biodata', function () {
-    return view('biodata');
-
+    return redirect('/biodata/create');
 })->middleware(['auth', 'verified'])->name('biodata');
 
-Route::get('/download/{algo}/{type}/{id}', [FileEncryptionController::class, 'download'])->middleware(['auth']);
+// Route for biodata create page
+Route::get('/biodata/create', function () {
+    return view('biodata.create');
+})->middleware(['auth', 'verified'])->name('biodata.create');
 
+// Route for biodata update page
+Route::get('/biodata/update', function () {
+    return view('biodata.update');
+})->middleware(['auth', 'verified'])->name('biodata.update');
+
+Route::get('/download/{algo}/{type}/{id}', [FileEncryptionController::class, 'download'])->middleware(['auth']);
 
 require __DIR__ . '/auth.php';
