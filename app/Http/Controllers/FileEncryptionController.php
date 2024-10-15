@@ -195,6 +195,8 @@ class FileEncryptionController extends Controller
             'video_file' => 'mimes:mp4,mov,avi|nullable',
         ]);
 
+        
+
         $this->ensureDirectoryExists('app/public/id_card');
         $this->ensureDirectoryExists('app/public/document');
         $this->ensureDirectoryExists('app/public/video');
