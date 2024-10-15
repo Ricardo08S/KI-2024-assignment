@@ -12,7 +12,9 @@ class rc4 extends Model
     protected $table = 'rc4';
 
     protected $fillable = [
-        'fullname',
+        'first_name',
+        'last_name',
+        'nik',
         'id_card',
         'document',
         'video',

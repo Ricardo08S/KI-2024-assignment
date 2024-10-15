@@ -12,7 +12,9 @@ class des extends Model
     protected $table = 'des';
 
     protected $fillable = [
-        'fullname',
+        'first_name',
+        'last_name',
+        'nik',
         'id_card',
         'document',
         'video',
