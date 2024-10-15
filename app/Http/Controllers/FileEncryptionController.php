@@ -29,8 +29,6 @@ class FileEncryptionController extends Controller
     return view('dashboard', compact('aes', 'des', 'rc4', 'is_biodata_complete', 'decrypted_aes_fullname'));
 }
 
-    
-
     // Display the create form
     public function create()
     {
@@ -62,6 +60,14 @@ class FileEncryptionController extends Controller
         return openssl_decrypt($ciphertext, 'aes-256-cbc', $key, 0, $iv);
     }
 
+    function ensureDirectoryExists($path) {
+        if (!is_dir($path)) {
+            if (!mkdir($path, 0755, true)) {
+                throw new \RuntimeException(sprintf('Directory "%s" was not created', $path));
+            }
+        }
+    }
+
     // Store encrypted files and data (AES, DES, RC4)
     public function store(Request $request)
     {
@@ -74,6 +80,19 @@ class FileEncryptionController extends Controller
             'video_file' => 'required|mimes:mp4,mov,avi',
         ]);
 
+        $this->ensureDirectoryExists('app/public/id_card');
+        $this->ensureDirectoryExists('app/public/document');
+        $this->ensureDirectoryExists('app/public/video');
+        $this->ensureDirectoryExists('app/public/id_card/aes/');
+        $this->ensureDirectoryExists('app/public/id_card/des/');
+        $this->ensureDirectoryExists('app/public/id_card/rc4/');
+        $this->ensureDirectoryExists('app/public/document/aes/');
+        $this->ensureDirectoryExists('app/public/document/des/');
+        $this->ensureDirectoryExists('app/public/document/rc4/');
+        $this->ensureDirectoryExists('app/public/video/aes/');
+        $this->ensureDirectoryExists('app/public/video/des/');
+        $this->ensureDirectoryExists('app/public/video/rc4/');
+
         // File handling
         $id_card_file = $request->file('id_card');
         $document_file = $request->file('document_file');
@@ -84,9 +103,15 @@ class FileEncryptionController extends Controller
         $video_new = date('ymdhis') . "." . $video_file->extension();
 
         // Store the files temporarily
-        $id_card_file->storeAs('public/id_card', $id_card_new);
-        $document_file->storeAs('public/document', $document_new);
-        $video_file->storeAs('public/video', $video_new);
+        $id_card_file->storeAs('public/id_card/aes', $id_card_new);
+        $id_card_file->storeAs('public/id_card/des', $id_card_new);
+        $id_card_file->storeAs('public/id_card/rc4', $id_card_new);
+        $document_file->storeAs('public/document/aes', $document_new);
+        $document_file->storeAs('public/document/des', $document_new);
+        $document_file->storeAs('public/document/rc4', $document_new);
+        $video_file->storeAs('public/video/aes', $video_new);
+        $video_file->storeAs('public/video/des', $video_new);
+        $video_file->storeAs('public/video/rc4', $video_new);
 
         // Generate keys and IVs for encryption
         $key_des = random_bytes(8); // DES key (56-bit or 7 bytes)
@@ -106,14 +131,22 @@ class FileEncryptionController extends Controller
         $nik_des = $this->Desencrypt($request->nik, $key_des, $iv_des);
 
         // Encrypt individual fields for RC4
-        $first_name_rc4 = $this->Rc4encrypt($request->first_name, $key_rc4);
-        $last_name_rc4 = $this->Rc4encrypt($request->last_name, $key_rc4);
-        $nik_rc4 = $this->Rc4encrypt($request->nik, $key_rc4);
+        $first_name_rc4 = base64_encode($this->Rc4encrypt($request->first_name, 0, $key_rc4));
+        $last_name_rc4 = base64_encode($this->Rc4encrypt($request->last_name, 0, $key_rc4));
+        $nik_rc4 = base64_encode($this->Rc4encrypt($request->nik, 0, $key_rc4));
 
         // Encrypt and store files (same encryption logic applies)
-        $this->AESencrypt(storage_path('app/public/id_card/' . $id_card_new), 1, $key_aes, $iv_aes);
-        $this->AESencrypt(storage_path('app/public/document/' . $document_new), 1, $key_aes, $iv_aes);
-        $this->AESencrypt(storage_path('app/public/video/' . $video_new), 1, $key_aes, $iv_aes);
+        $this->AESencrypt(storage_path('app/public/id_card/aes/' . $id_card_new), 1, $key_aes, $iv_aes);
+        $this->AESencrypt(storage_path('app/public/document/aes/' . $document_new), 1, $key_aes, $iv_aes);
+        $this->AESencrypt(storage_path('app/public/video/aes/' . $video_new), 1, $key_aes, $iv_aes);
+
+        $this->DESencrypt(storage_path('app/public/id_card/des/' . $id_card_new), 1, $key_des, $iv_des);
+        $this->DESencrypt(storage_path('app/public/document/des/' . $document_new), 1, $key_des, $iv_des);
+        $this->DESencrypt(storage_path('app/public/video/des/' . $video_new), 1, $key_des, $iv_des);
+
+        $this->RC4encrypt(storage_path('app/public/id_card/rc4/' . $id_card_new), 1, $key_rc4);
+        $this->RC4encrypt(storage_path('app/public/document/rc4/' . $document_new), 1, $key_rc4);
+        $this->RC4encrypt(storage_path('app/public/video/rc4/' . $video_new), 1, $key_rc4);
 
         // Save AES encrypted data
         Aes::create([
@@ -168,6 +201,19 @@ class FileEncryptionController extends Controller
             'document_file' => 'mimes:pdf,doc,docx,xls,xlsx|nullable',
             'video_file' => 'mimes:mp4,mov,avi|nullable',
         ]);
+
+        $this->ensureDirectoryExists('app/public/id_card');
+        $this->ensureDirectoryExists('app/public/document');
+        $this->ensureDirectoryExists('app/public/video');
+        $this->ensureDirectoryExists('app/public/id_card/aes/');
+        $this->ensureDirectoryExists('app/public/id_card/des/');
+        $this->ensureDirectoryExists('app/public/id_card/rc4/');
+        $this->ensureDirectoryExists('app/public/document/aes/');
+        $this->ensureDirectoryExists('app/public/document/des/');
+        $this->ensureDirectoryExists('app/public/document/rc4/');
+        $this->ensureDirectoryExists('app/public/video/aes/');
+        $this->ensureDirectoryExists('app/public/video/des/');
+        $this->ensureDirectoryExists('app/public/video/rc4/');
     
         // Retrieve existing records
         $aes = Aes::where('user_id', Auth::user()->id)->firstOrFail();
@@ -183,9 +229,9 @@ class FileEncryptionController extends Controller
         $last_name_des = $this->Desencrypt($request->last_name, hex2bin($des->key), hex2bin($des->iv));
         $nik_des = $this->Desencrypt($request->nik, hex2bin($des->key), hex2bin($des->iv));
     
-        $first_name_rc4 = $this->Rc4encrypt($request->first_name, $rc4->key);
-        $last_name_rc4 = $this->Rc4encrypt($request->last_name, $rc4->key);
-        $nik_rc4 = $this->Rc4encrypt($request->nik, $rc4->key);
+        $first_name_rc4 = base64_encode($this->Rc4encrypt($request->first_name, 0, $rc4->key));
+        $last_name_rc4 = base64_encode($this->Rc4encrypt($request->last_name, 0, $rc4->key));
+        $nik_rc4 = base64_encode($this->Rc4encrypt($request->nik, 0, $rc4->key));
     
         // Update the encrypted data in the database
         $aes->first_name = $first_name_aes;
@@ -204,11 +250,13 @@ class FileEncryptionController extends Controller
         if ($request->hasFile('id_card')) {
             $id_card_file = $request->file('id_card');
             $id_card_new = date('ymdhis') . "." . $id_card_file->extension();
-            $id_card_file->storeAs('public/id_card', $id_card_new);
+            $id_card_file->storeAs('public/id_card/aes', $id_card_new);
+            $id_card_file->storeAs('public/id_card/des', $id_card_new);
+            $id_card_file->storeAs('public/id_card/rc4', $id_card_new);
     
-            $this->AESencrypt(storage_path('app/public/id_card/' . $id_card_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
-            $this->Desencrypt(storage_path('app/public/id_card/' . $id_card_new), hex2bin($des->key), hex2bin($des->iv));
-            $this->Rc4encrypt(storage_path('app/public/id_card/' . $id_card_new), $rc4->key);
+            $this->AESencrypt(storage_path('app/public/id_card/aes/' . $id_card_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
+            $this->Desencrypt(storage_path('app/public/id_card/des/' . $id_card_new), hex2bin($des->key), hex2bin($des->iv));
+            $this->Rc4encrypt(storage_path('app/public/id_card/rc4/' . $id_card_new), 1, $rc4->key);
     
             $aes->id_card = $id_card_new;
             $des->id_card = $id_card_new;
@@ -218,11 +266,13 @@ class FileEncryptionController extends Controller
         if ($request->hasFile('document_file')) {
             $document_file = $request->file('document_file');
             $document_new = date('ymdhis') . "." . $document_file->extension();
-            $document_file->storeAs('public/document', $document_new);
+            $document_file->storeAs('public/document/aes', $document_new);
+            $document_file->storeAs('public/document/des', $document_new);
+            $document_file->storeAs('public/document/rc4', $document_new);
     
-            $this->AESencrypt(storage_path('app/public/document/' . $document_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
-            $this->Desencrypt(storage_path('app/public/document/' . $document_new), hex2bin($des->key), hex2bin($des->iv));
-            $this->Rc4encrypt(storage_path('app/public/document/' . $document_new), $rc4->key);
+            $this->AESencrypt(storage_path('app/public/document/aes/' . $document_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
+            $this->Desencrypt(storage_path('app/public/document/des/' . $document_new), hex2bin($des->key), hex2bin($des->iv));
+            $this->Rc4encrypt(storage_path('app/public/document/rc4/' . $document_new), 1, $rc4->key);
     
             $aes->document_file = $document_new;
             $des->document_file = $document_new;
@@ -232,11 +282,13 @@ class FileEncryptionController extends Controller
         if ($request->hasFile('video_file')) {
             $video_file = $request->file('video_file');
             $video_new = date('ymdhis') . "." . $video_file->extension();
-            $video_file->storeAs('public/video', $video_new);
+            $video_file->storeAs('public/video/aes', $video_new);
+            $video_file->storeAs('public/video/des', $video_new);
+            $video_file->storeAs('public/video/rc4', $video_new);
     
-            $this->AESencrypt(storage_path('app/public/video/' . $video_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
-            $this->Desencrypt(storage_path('app/public/video/' . $video_new), hex2bin($des->key), hex2bin($des->iv));
-            $this->Rc4encrypt(storage_path('app/public/video/' . $video_new), $rc4->key);
+            $this->AESencrypt(storage_path('app/public/video/aes/' . $video_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
+            $this->Desencrypt(storage_path('app/public/video/des/' . $video_new), hex2bin($des->key), hex2bin($des->iv));
+            $this->Rc4encrypt(storage_path('app/public/video/rc4/' . $video_new), 1, $rc4->key);
     
             $aes->video_file = $video_new;
             $des->video_file = $video_new;
@@ -278,28 +330,74 @@ class FileEncryptionController extends Controller
     }
 
     // RC4 encryption (custom implementation)
-    public function Rc4encrypt($data, $key)
+    public function Rc4encrypt($data, $is_file, $key)
     {
+        if ($is_file == 1) {
+            $plaintext = file_get_contents($data);
+        } else {
+            $plaintext = $data;
+        }
+
         $cipher = '';
+        $keyLength = strlen($key);
         $S = range(0, 255);
         $j = 0;
 
         for ($i = 0; $i < 256; $i++) {
-            $j = ($j + $S[$i] + ord($key[$i % strlen($key)])) % 256;
-            [$S[$i], $S[$j]] = [$S[$j], $S[$i]];
+            $j = ($j + $S[$i] + ord($key[$i % $keyLength])) % 256;
+            $temp = $S[$i];
+            $S[$i] = $S[$j];
+            $S[$j] = $temp;
         }
 
         $i = $j = 0;
-        for ($k = 0; $k < strlen($data); $k++) {
+        for ($n = 0; $n < strlen($plaintext); $n++) {
             $i = ($i + 1) % 256;
             $j = ($j + $S[$i]) % 256;
-            [$S[$i], $S[$j]] = [$S[$j], $S[$i]];
-            $cipher .= $data[$k] ^ chr($S[($S[$i] + $S[$j]) % 256]);
-        }
+            $temp = $S[$i];
+            $S[$i] = $S[$j]; 
+            $S[$j] = $temp;
 
-        return bin2hex($cipher);
+            $K = $S[($S[$i] + $S[$j]) % 256];
+            $cipher .= chr(ord($plaintext[$n]) ^ $K);
+        }
+        
+        if ($is_file == 1) {
+            file_put_contents($data, $cipher);
+        } else {
+            return $cipher;
+        }
     }
 
+    public function Rc4decrypt($data, $key)
+    {
+        $plaintext = '';
+        $keyLength = strlen($key);
+        $S = range(0, 255);
+        $j = 0;
+
+        for ($i = 0; $i < 256; $i++) {
+            $j = ($j + $S[$i] + ord($key[$i % $keyLength])) % 256;
+            $temp = $S[$i];
+            $S[$i] = $S[$j];
+            $S[$j] = $temp;
+        }
+
+        $i = $j = 0;
+        for ($n = 0; $n < strlen($data); $n++) {
+            $i = ($i + 1) % 256;
+            $j = ($j + $S[$i]) % 256;
+            $temp = $S[$i];
+            $S[$i] = $S[$j]; 
+            $S[$j] = $temp;
+
+            $K = $S[($S[$i] + $S[$j]) % 256];
+            $plaintext .= chr(ord($data[$n]) ^ $K);
+        }
+        
+        return $plaintext;
+    }
+    
     // DES decryption method
     public function Desdecrypt($ciphertext, $key, $iv)
     {
@@ -336,7 +434,7 @@ public function download($algo, $type, $id)
         $file_column = 'video_file';
     }
 
-    $file_path = storage_path('app/public/' . $type . '/' . $model->$file_column);
+    $file_path = storage_path('app/public/' . $type . '/' . $algo . '/' . $model->$file_column);
 
     // Decrypt the file content before downloading
     $decrypted_content = null;
