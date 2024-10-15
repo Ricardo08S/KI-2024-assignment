@@ -1,7 +1,9 @@
 <x-app-layout>
     <div class="py-12">
-    
-    <!-- Main modal -->
+        {{-- @php
+        $fileEncryptionController = app('App\Http\Controllers\FileEncryptionController');
+        @endphp --}}
+        <!-- Main modal -->
     <div class="flex justify-center items-center w-full h-modal mx-auto md:h-full">
         <div class="relative p-4 w-full max-w-2xl h-full md:h-auto">
             <!-- Modal content -->
@@ -13,20 +15,21 @@
                     </h3>
                 </div>
                 <!-- Modal body -->
-                <form action="#">
+                <form action="{{ url('/biodata/update') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
                     <div class="mb-2">
-                        <label for="name" class="block mb-2 text-sm font-medium text-gray-900">First Name</label>
-                        <input type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type First Name" required="" autocomplete="off">
+                        <label for="first_name" class="block mb-2 text-sm font-medium text-gray-900">First Name</label>
+                        <input type="text" name="first_name" id="first_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5" placeholder="Type First Name" value="{{ old('first_name', $decrypted_first_name) }}" required autocomplete="off">
                     </div>
-
+                
                     <div class="mb-2">
-                        <label for="name" class="block mb-2 text-sm font-medium text-gray-900">Last Name</label>
-                        <input type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type Last Name" required="" autocomplete="off">
+                        <label for="last_name" class="block mb-2 text-sm font-medium text-gray-900">Last Name</label>
+                        <input type="text" name="last_name" id="last_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5" placeholder="Type Last Name" value="{{ old('last_name', $decrypted_last_name) }}" required autocomplete="off">
                     </div>
-
+                
                     <div class="mb-2">
-                        <label for="name" class="block mb-2 text-sm font-medium text-gray-900">NIK</label>
-                        <input type="text" name="name" id="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" placeholder="Type NIK" required="" autocomplete="off">
+                        <label for="nik" class="block mb-2 text-sm font-medium text-gray-900">NIK</label>
+                        <input type="text" name="nik" id="nik" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5" placeholder="Type NIK" value="{{ old('nik', $decrypted_nik) }}" required autocomplete="off">
                     </div>
 
                     <!-- ID Card Upload -->
