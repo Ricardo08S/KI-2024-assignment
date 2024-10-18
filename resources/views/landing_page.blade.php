@@ -3,7 +3,7 @@
         class="bg-center bg-[url('https://secom.co.id/wp-content/uploads/2024/05/SECOM-Blog-89-Header.jpg')] bg-gray-700 bg-blend-multiply">
         <div class="px-4 mx-auto max-w-screen-xl text-center py-24 lg:py-56">
             <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-white md:text-5xl lg:text-6xl">
-                Sungkem Sama Admin Bayangan</h1>
+                Sungkem Sama Admin Netics(Ricardo008)</h1>
             <p class="mb-8 text-lg font-normal text-gray-300 lg:text-xl sm:px-16 lg:px-48">Cur etiam hunc textum
                 interpretari molestus es, utendum puto tempore tuo ad aliquid uberius faciendum. Sed auguror aliquos
                 tempus magis liberum habere quod circum se ludunt.</p>
