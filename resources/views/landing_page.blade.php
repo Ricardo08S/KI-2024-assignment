@@ -3,10 +3,10 @@
         class="bg-center bg-[url('https://secom.co.id/wp-content/uploads/2024/05/SECOM-Blog-89-Header.jpg')] bg-gray-700 bg-blend-multiply">
         <div class="px-4 mx-auto max-w-screen-xl text-center py-24 lg:py-56">
             <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-white md:text-5xl lg:text-6xl">
-                Sungkem Sama Admin Netics(Ricardo008)</h1>
-            <p class="mb-8 text-lg font-normal text-gray-300 lg:text-xl sm:px-16 lg:px-48">Cur etiam hunc textum
-                interpretari molestus es, utendum puto tempore tuo ad aliquid uberius faciendum. Sed auguror aliquos
-                tempus magis liberum habere quod circum se ludunt.</p>
+                Sungkem Sama Admin Netics(Ricardo(milo)S08)</h1>
+            <p class="mb-8 text-lg font-normal text-gray-300 lg:text-xl sm:px-16 lg:px-48">Web ini dibuat sebagai memenuhi tugas
+                Kelas Keamanan Informasi D
+            </p>
             <div class="flex flex-col space-y-4 sm:flex-row sm:justify-center sm:space-y-0">
                 <a href="/login"
                     class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300">
