@@ -1,4 +1,4 @@
-<footer class="bg-white rounded-lg shadow sm:flex sm:items-center sm:justify-between p-4 sm:p-6 xl:p-8 antialiased">
+{{-- <footer class="bg-white rounded-lg shadow sm:flex sm:items-center sm:justify-between p-4 sm:p-6 xl:p-8 antialiased">
     <p class="mb-4 text-sm text-center text-gray-500 sm:mb-0">
         &copy; 2019-2022 <a href="https://flowbite.com/" class="hover:underline" target="_blank">Flowbite.com</a>. All rights reserved.
     </p>
@@ -44,4 +44,4 @@
           <div class="tooltip-arrow" data-popper-arrow></div>
       </div>
   </div>
-</footer>
+</footer> --}}

@@ -316,7 +316,22 @@ class FileEncryptionController extends Controller
     // AES decryption method
     public function AESdecrypt($ciphertext, $key, $iv)
     {
+        $start_usage = getrusage();
         return openssl_decrypt($ciphertext, 'aes-256-cbc', $key, 0, $iv);
+        $end_usage = getrusage();
+
+        // Output user run time and system run time from usage statistics
+        $user_time = $end_usage["ru_utime.tv_sec"] - $start_usage["ru_utime.tv_sec"];
+        $user_time += ($end_usage["ru_utime.tv_usec"] - $start_usage["ru_utime.tv_usec"]) / 1000000;
+
+        $system_time = $end_usage["ru_stime.tv_sec"] - $start_usage["ru_stime.tv_sec"];
+        $system_time += ($end_usage["ru_stime.tv_usec"] - $start_usage["ru_stime.tv_usec"]) / 1000000;
+
+        error_log("AES Decryption user run time : " . $user_time . " second");
+        error_log("AES Decryption system run time : " . $system_time . " second");
+
+        $total_time = $user_time + $system_time;
+        error_log("AES Decryption total time : " . $total_time . " second");
     }
 
     // DES encryption using openssl_encrypt
