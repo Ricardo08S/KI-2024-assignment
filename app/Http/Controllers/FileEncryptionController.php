@@ -111,9 +111,10 @@ class FileEncryptionController extends Controller
         $last_name_des = $this->Desencrypt($request->last_name, 0, $key_des, $iv_des);
         $nik_des = $this->Desencrypt($request->nik, 0, $key_des, $iv_des);
 
-        $first_name_rc4 = base64_encode($this->Rc4encrypt($request->first_name, 0, $key_rc4));
-        $last_name_rc4 = base64_encode($this->Rc4encrypt($request->last_name, 0, $key_rc4));
-        $nik_rc4 = base64_encode($this->Rc4encrypt($request->nik, 0, $key_rc4));
+        // Encrypt individual fields for RC4
+        $first_name_rc4 = $this->Rc4encrypt($request->first_name, 0, $key_rc4);
+        $last_name_rc4 = $this->Rc4encrypt($request->last_name, 0, $key_rc4);
+        $nik_rc4 = $this->Rc4encrypt($request->nik, 0, $key_rc4);
 
         $this->AESencrypt(storage_path('app/public/id_card/aes/' . $id_card_new), 1, $key_aes, $iv_aes);
         $this->AESencrypt(storage_path('app/public/document/aes/' . $document_new), 1, $key_aes, $iv_aes);
@@ -152,9 +153,9 @@ class FileEncryptionController extends Controller
         ]);
 
         Rc4::create([
-            'first_name' => $first_name_rc4,
-            'last_name' => $last_name_rc4,
-            'nik' => $nik_rc4,
+            'first_name' => base64_encode($first_name_rc4),
+            'last_name' => base64_encode($last_name_rc4),
+            'nik' => base64_encode($nik_rc4),
             'id_card' => $id_card_new,
             'document_file' => $document_new,
             'video_file' => $video_new,
@@ -164,8 +165,6 @@ class FileEncryptionController extends Controller
 
         return redirect('/dashboard');
     }
-
-
 
     public function update(Request $request)
     {
@@ -177,9 +176,7 @@ class FileEncryptionController extends Controller
             'document_file' => 'mimes:pdf,doc,docx,xls,xlsx|nullable',
             'video_file' => 'mimes:mp4,mov,avi|nullable',
         ]);
-
-
-
+        
         $this->ensureDirectoryExists('app/public/id_card');
         $this->ensureDirectoryExists('app/public/document');
         $this->ensureDirectoryExists('app/public/video');
@@ -192,46 +189,50 @@ class FileEncryptionController extends Controller
         $this->ensureDirectoryExists('app/public/video/aes/');
         $this->ensureDirectoryExists('app/public/video/des/');
         $this->ensureDirectoryExists('app/public/video/rc4/');
-
+        
+        // Retrieve existing records
         $aes = Aes::where('user_id', Auth::user()->id)->firstOrFail();
         $des = Des::where('user_id', Auth::user()->id)->firstOrFail();
         $rc4 = Rc4::where('user_id', Auth::user()->id)->firstOrFail();
-
+        
+        // Encrypt and update first_name, last_name, and nik
         $first_name_aes = $this->AESencrypt($request->first_name, 0, hex2bin($aes->key), hex2bin($aes->iv));
         $last_name_aes = $this->AESencrypt($request->last_name, 0, hex2bin($aes->key), hex2bin($aes->iv));
         $nik_aes = $this->AESencrypt($request->nik, 0, hex2bin($aes->key), hex2bin($aes->iv));
-
+        
         $first_name_des = $this->Desencrypt($request->first_name, 0, hex2bin($des->key), hex2bin($des->iv));
         $last_name_des = $this->Desencrypt($request->last_name, 0, hex2bin($des->key), hex2bin($des->iv));
         $nik_des = $this->Desencrypt($request->nik, 0, hex2bin($des->key), hex2bin($des->iv));
-
-        $first_name_rc4 = base64_encode($this->Rc4encrypt($request->first_name, 0, $rc4->key));
-        $last_name_rc4 = base64_encode($this->Rc4encrypt($request->last_name, 0, $rc4->key));
-        $nik_rc4 = base64_encode($this->Rc4encrypt($request->nik, 0, $rc4->key));
-
+        
+        $first_name_rc4 = $this->Rc4encrypt($request->first_name, 0, $rc4->key);
+        $last_name_rc4 = $this->Rc4encrypt($request->last_name, 0, $rc4->key);
+        $nik_rc4 = $this->Rc4encrypt($request->nik, 0, $rc4->key);
+        
+        // Update the encrypted data in the database
         $aes->first_name = $first_name_aes;
         $aes->last_name = $last_name_aes;
         $aes->nik = $nik_aes;
-
-        $des->first_name = $first_name_des;
-        $des->last_name = $last_name_des;
-        $des->nik = $nik_des;
-
-        $rc4->first_name = $first_name_rc4;
-        $rc4->last_name = $last_name_rc4;
-        $rc4->nik = $nik_rc4;
-
+        
+        $des->first_name = base64_encode($first_name_des);
+        $des->last_name = base64_encode($last_name_des);
+        $des->nik = base64_encode($nik_des);
+        
+        $rc4->first_name = base64_encode($first_name_rc4);
+        $rc4->last_name = base64_encode($last_name_rc4);
+        $rc4->nik = base64_encode($nik_rc4);
+        
+        // Update files if provided
         if ($request->hasFile('id_card')) {
             $id_card_file = $request->file('id_card');
             $id_card_new = date('ymdhis') . "." . $id_card_file->extension();
             $id_card_file->storeAs('public/id_card/aes', $id_card_new);
             $id_card_file->storeAs('public/id_card/des', $id_card_new);
             $id_card_file->storeAs('public/id_card/rc4', $id_card_new);
-
+            
             $this->AESencrypt(storage_path('app/public/id_card/aes/' . $id_card_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
             $this->Desencrypt(storage_path('app/public/id_card/des/' . $id_card_new), 1, hex2bin($des->key), hex2bin($des->iv));
             $this->Rc4encrypt(storage_path('app/public/id_card/rc4/' . $id_card_new), 1, $rc4->key);
-
+            
             $aes->id_card = $id_card_new;
             $des->id_card = $id_card_new;
             $rc4->id_card = $id_card_new;
@@ -243,23 +244,23 @@ class FileEncryptionController extends Controller
             $document_file->storeAs('public/document/aes', $document_new);
             $document_file->storeAs('public/document/des', $document_new);
             $document_file->storeAs('public/document/rc4', $document_new);
-
+            
             $this->AESencrypt(storage_path('app/public/document/aes/' . $document_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
             $this->Desencrypt(storage_path('app/public/document/des/' . $document_new), 1, hex2bin($des->key), hex2bin($des->iv));
             $this->Rc4encrypt(storage_path('app/public/document/rc4/' . $document_new), 1, $rc4->key);
-
+            
             $aes->document_file = $document_new;
             $des->document_file = $document_new;
             $rc4->document_file = $document_new;
         }
-
+        
         if ($request->hasFile('video_file')) {
             $video_file = $request->file('video_file');
             $video_new = date('ymdhis') . "." . $video_file->extension();
             $video_file->storeAs('public/video/aes', $video_new);
             $video_file->storeAs('public/video/des', $video_new);
             $video_file->storeAs('public/video/rc4', $video_new);
-
+            
             $this->AESencrypt(storage_path('app/public/video/aes/' . $video_new), 1, hex2bin($aes->key), hex2bin($aes->iv));
             $this->Desencrypt(storage_path('app/public/video/des/' . $video_new), 1, hex2bin($des->key), hex2bin($des->iv));
             $this->Rc4encrypt(storage_path('app/public/video/rc4/' . $video_new), 1, $rc4->key);
@@ -296,9 +297,25 @@ class FileEncryptionController extends Controller
 
     public function AESdecrypt($ciphertext, $key, $iv)
     {
+        $start_usage = getrusage();
         return openssl_decrypt($ciphertext, 'aes-256-cbc', $key, 0, $iv);
+        $end_usage = getrusage();
+
+        // Output user run time and system run time from usage statistics
+        $user_time = $end_usage["ru_utime.tv_sec"] - $start_usage["ru_utime.tv_sec"];
+        $user_time += ($end_usage["ru_utime.tv_usec"] - $start_usage["ru_utime.tv_usec"]) / 1000000;
+
+        $system_time = $end_usage["ru_stime.tv_sec"] - $start_usage["ru_stime.tv_sec"];
+        $system_time += ($end_usage["ru_stime.tv_usec"] - $start_usage["ru_stime.tv_usec"]) / 1000000;
+
+        error_log("AES Decryption user run time : " . $user_time . " second");
+        error_log("AES Decryption system run time : " . $system_time . " second");
+
+        $total_time = $user_time + $system_time;
+        error_log("AES Decryption total time : " . $total_time . " second");
     }
 
+    // DES encryption using openssl_encrypt
     public function Desencrypt($data, $is_file, $key, $iv)
     {
         if ($is_file == 1) {
@@ -388,31 +405,60 @@ class FileEncryptionController extends Controller
 
         return $plaintext;
     }
+    
+    // Download encrypted files
+    // Download encrypted files and decrypt before sending
+public function download($algo, $type, $id)
+{   
+    // Change value to enable profiler
+    $profileEncrypt = true;
 
-    public function download($algo, $type, $id)
-    {
-        $model = null;
-        $file_column = null;
+    // Start calculating usage statistics (if profiler is on)
+    if($profileEncrypt){
+        $start_usage = getrusage();
+    }
+    
+    $model = null;
+    $file_column = null;
 
-        if ($algo == 'aes') {
-            $model = Aes::findOrFail($id);
-        } elseif ($algo == 'des') {
-            $model = Des::findOrFail($id);
-        } elseif ($algo == 'rc4') {
-            $model = Rc4::findOrFail($id);
-        }
+    // Determine model and file type
+    if ($algo == 'aes') {
+        $model = Aes::findOrFail($id);
+    } elseif ($algo == 'des') {
+        $model = Des::findOrFail($id);
+    } elseif ($algo == 'rc4') {
+        $model = Rc4::findOrFail($id);
+    }
+    
+    // Determine the file column based on type
+    if ($type == 'id_card') {
+        $file_column = 'id_card';
+    } elseif ($type == 'document') {
+        $file_column = 'document_file';
+    } elseif ($type == 'video') {
+        $file_column = 'video_file';
+    }
 
-        if ($type == 'id_card') {
-            $file_column = 'id_card';
-        } elseif ($type == 'document') {
-            $file_column = 'document_file';
-        } elseif ($type == 'video') {
-            $file_column = 'video_file';
-        }
+    $file_path = storage_path('app/public/' . $type . '/' . $algo . '/' . $model->$file_column);
+    
+    // Decrypt the file content before downloading (if profiler is on, it will decrypt more than once to get avg decrypt time)
+    $decrypted_content = null;
 
-        $file_path = storage_path('app/public/' . $type . '/' . $algo . '/' . $model->$file_column);
-
-        $decrypted_content = null;
+    if($profileEncrypt) {     
+            if ($algo == 'aes') {
+                for ($i = 0; $i < 200; $i++) {
+                    $decrypted_content = $this->AESdecrypt(file_get_contents($file_path), hex2bin($model->key), hex2bin($model->iv));
+                }
+            } elseif ($algo == 'des') {
+                for ($i = 0; $i < 10; $i++) {
+                    $decrypted_content = $this->Desdecrypt(file_get_contents($file_path), hex2bin($model->key), hex2bin($model->iv));
+                }
+            } elseif ($algo == 'rc4') {
+                for ($i = 0; $i < 3; $i++) {
+                    $decrypted_content = $this->Rc4decrypt(file_get_contents($file_path), $model->key);
+                }
+            }
+    } else {
         if ($algo == 'aes') {
             $decrypted_content = $this->AESdecrypt(file_get_contents($file_path), hex2bin($model->key), hex2bin($model->iv));
         } elseif ($algo == 'des') {
@@ -420,9 +466,44 @@ class FileEncryptionController extends Controller
         } elseif ($algo == 'rc4') {
             $decrypted_content = $this->Rc4decrypt(file_get_contents($file_path), $model->key);
         }
+    }
 
-        $temp_path = storage_path('app/public/' . $model->$file_column);
-        file_put_contents($temp_path, $decrypted_content);
+    // Save the decrypted content to a temporary file for download
+    $temp_path = storage_path('app/public/' . $model->$file_column);
+    file_put_contents($temp_path, $decrypted_content);
+    
+    // get end time
+    if($profileEncrypt) {
+        $end_usage = getrusage();
+
+        $totaluserTimeMs = ($end_usage['ru_utime.tv_sec'] - $start_usage['ru_utime.tv_sec']) * 1000;
+        $totaluserTimeMs += ($end_usage['ru_utime.tv_usec'] - $start_usage['ru_utime.tv_usec']) / 1000;
+
+        $totalsystemTimeMs = ($end_usage['ru_stime.tv_sec'] - $start_usage['ru_stime.tv_sec']) * 1000;
+        $totalsystemTimeMs += ($end_usage['ru_stime.tv_usec'] - $start_usage['ru_stime.tv_usec']) / 1000;
+        
+        $totalTimeMs = $totaluserTimeMs + $totalsystemTimeMs;
+
+        $simloop = "";
+        if ($algo == 'aes') {
+            $simloop = 200;
+        } elseif ($algo == 'des') {
+            $simloop = 10;
+        } elseif ($algo == 'rc4') {
+            $simloop = 3;
+        }
+
+        $avgtotaluserTimeMs = $totaluserTimeMs / $simloop;
+        $avgtotalsystemTimeMs = $totalsystemTimeMs / $simloop;
+        $avgtotalTimeMs = $totalTimeMs / $simloop;
+
+
+        error_log($algo . " time to decrypt " . $type . " Result:" );
+        error_log("Average Decryption user run time : " . $avgtotaluserTimeMs . " Milisecond");
+        error_log("Average Decryption system run time : " . $avgtotalsystemTimeMs . " Milisecond");
+        error_log("Average Decryption total time : " . $avgtotalTimeMs . " Milisecond");
+        error_log("");
+    }
 
         return response()->download($temp_path)->deleteFileAfterSend(true);
     }
