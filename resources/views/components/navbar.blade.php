@@ -32,6 +32,22 @@
                     </a>
                 </li>
                 <li>
+                    <a href="/friends"    
+                        class="block py-2 px-3 rounded 
+                        {{ Request::is('friends') ? 'text-blue-700 bg-blue-700' : 'text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700' }} 
+                        md:bg-transparent md:p-0">
+                        Friends
+                    </a>
+                </li>
+                <li>
+                    <a href="/inbox"    
+                        class="block py-2 px-3 rounded 
+                        {{ Request::is('inbox') ? 'text-blue-700 bg-blue-700' : 'text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700' }} 
+                        md:bg-transparent md:p-0">
+                        Inbox
+                    </a>
+                </li>
+                <li>
                     <a href="/profile"
                         class="block py-2 px-3 rounded 
                         {{ Request::is('profile') ? 'text-blue-700 bg-blue-700' : 'text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700' }} 

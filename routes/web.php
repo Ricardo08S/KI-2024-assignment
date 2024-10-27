@@ -8,6 +8,14 @@ Route::get('/', function () {
     return view('landing_page');
 });
 
+Route::get('/friends', function () {
+    return view('friends');
+});
+
+Route::get('/inbox', function () {
+    return view('inbox');
+});
+
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [FileEncryptionController::class, 'dashboard'])->name('dashboard');
 
@@ -18,6 +26,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/biodata/update', [FileEncryptionController::class, 'update']);
 
     Route::get('/download/{algo}/{type}/{id}', [FileEncryptionController::class, 'download'])->name('file.download');
+
+
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

@@ -1,6 +1,6 @@
 <x-layout>
     <section
-        class="bg-center bg-[url('https://secom.co.id/wp-content/uploads/2024/05/SECOM-Blog-89-Header.jpg')] bg-gray-700 bg-blend-multiply">
+        class="bg-center bg-[url('https://secom.co.id/wp-content/uploads/2024/05/SECOM-Blog-89-Header.jpg')] bg-gray-700 bg-blend-multiply min-h-screen">
         <div class="px-4 mx-auto max-w-screen-xl text-center py-24 lg:py-56">
             <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-white md:text-5xl lg:text-6xl">
                 Sungkem Sama Admin Netics(Ricardo(milo)S08)</h1>
