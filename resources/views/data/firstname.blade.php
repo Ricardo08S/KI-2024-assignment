@@ -41,11 +41,14 @@
                 </div>
 
                 <!-- Request Data Button Section -->
-                <div class="mb-6 p-4 bg-gray-100 rounded-lg text-center">
-                    <p class="font-bold mb-4 text-lg">Not requested yet?</p>
-                    <button class="w-full btn btn-primary text-lg py-2 rounded bg-blue-500 text-white hover:bg-blue-600"
-                        type="submit">Request</button>
-                </div>
+                <form action="/data/firstname/{{$user->id}}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-6 p-4 bg-gray-100 rounded-lg text-center">
+                        <p class="font-bold mb-4 text-lg">Not requested yet?</p>
+                        <button class="w-full btn btn-primary text-lg py-2 rounded bg-blue-500 text-white hover:bg-blue-600"
+                            type="submit">Request</button>
+                    </div>
+                </form>
 
                 <!-- Decrypted Data Display Section -->
                 <div id="hiddendata" class="p-4 bg-gray-100 rounded-lg visually-hidden">

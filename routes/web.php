@@ -1,20 +1,14 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DataController;
+use App\Http\Controllers\MailController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\FileEncryptionController;
-use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('landing_page');
 });
-
-
-
-Route::get('/inbox', function () {
-    return view('inbox');
-});
-
 Route::get('/data/firstname', function () {
     return view('data.firstname');
 });
@@ -58,6 +52,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/data/idcard/{id}', [DataController::class, 'idcard']);
     Route::get('/data/document/{id}', [DataController::class, 'document']);
     Route::get('/data/video/{id}', [DataController::class, 'video']);
+    
+    Route::get('/inbox', [MailController::class, 'inbox']);
+    Route::post('/inbox/accept/{id}', [MailController::class, 'response_inbox']);
+    Route::delete('/inbox/reject/{id}', [MailController::class, 'destroy']);
+    Route::post('/data/{filetype}/{id}', [MailController::class, 'create_inbox']);
 });
 
 require __DIR__ . '/auth.php';

@@ -17,7 +17,7 @@
             <!-- Larger Card Container with Shadow and Rounded Corners -->
             <div id="mycard" class="bg-white shadow-lg rounded-lg p-8 max-w-5xl mx-auto">
                 <!-- User Card 1 -->
-                @foreach($usernames as $username)
+                @forelse($usernames as $username)
                 <div class="border-b border-gray-200 mb-6 pb-4">
                     <div class="flex justify-between items-center">
                         <div class="text-lg font-semibold text-gray-700">{{ $username->name }}</div>
@@ -31,7 +31,9 @@
                         </div>
                     </div>
                 </div>
-                @endforeach
+                @empty
+                <h1 class="font-bold">Anda TIDAK punya teman!</h1>
+                @endforelse
 
                 <!-- Additional static user cards if needed -->
             </div>

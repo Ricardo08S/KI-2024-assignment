@@ -3,9 +3,10 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
@@ -61,5 +62,15 @@ class User extends Authenticatable
     public function rc4File()
     {
         return $this->hasOne(Rc4::class);
+    }
+
+    public function ownerInbox()
+    {
+        return $this->hasMany(Mails::class, 'owner_user_id');
+    }
+
+    public function clientInbox()
+    {
+        return $this->hasMany(Mails::class, 'client_user_id');
     }
 }
