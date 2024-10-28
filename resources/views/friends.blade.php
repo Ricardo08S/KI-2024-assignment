@@ -21,12 +21,12 @@
                     <div class="flex justify-between items-center">
                         <div class="text-lg font-semibold text-gray-700">SampleUser1</div>
                         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-2 lg:mt-0">
-                            <a href="#" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View First Name</a>
-                            <a href="#" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Last Name</a>
-                            <a href="#" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View NIK</a>
-                            <a href="#" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View ID Card</a>
-                            <a href="#" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Document File</a>
-                            <a href="#" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Video File</a>
+                            <a href="/data/firstname" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View First Name</a>
+                            <a href="/data/lastname" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Last Name</a>
+                            <a href="/data/nik" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View NIK</a>
+                            <a href="/data/idcard" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View ID Card</a>
+                            <a href="/data/document" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Document File</a>
+                            <a href="/data/video" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Video File</a>
                         </div>
                     </div>
                 </div>

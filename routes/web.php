@@ -16,6 +16,25 @@ Route::get('/inbox', function () {
     return view('inbox');
 });
 
+Route::get('/data/firstname', function () {
+    return view('data.firstname');
+});
+Route::get('/data/lastname', function () {
+    return view('data.lastname');
+});
+Route::get('/data/nik', function () {
+    return view('data.nik');
+});
+Route::get('/data/idcard', function () {
+    return view('data.idcard');
+});
+Route::get('/data/document', function () {
+    return view('data.document');
+});
+Route::get('/data/video', function () {
+    return view('data.video');
+});
+
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [FileEncryptionController::class, 'dashboard'])->name('dashboard');
 
