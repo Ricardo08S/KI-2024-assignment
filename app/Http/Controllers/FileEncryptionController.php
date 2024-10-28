@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Aes;
 use App\Models\Des;
 use App\Models\Rc4;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Crypt;
@@ -29,6 +30,15 @@ class FileEncryptionController extends Controller
     return view('dashboard', compact('aes', 'des', 'rc4', 'is_biodata_complete', 'decrypted_aes_fullname'));
 }
 
+    public function seeFriends()
+    {
+        $aes = Aes::where('user_id', Auth::user()->id)->get();
+        $usernames = User::select('users.id', 'users.name')
+                            ->join('aes', 'users.id', '=', 'aes.user_id')
+                            ->where('users.id', '!=', Auth::user()->id)
+                            ->get();
+        return view('friends', compact('usernames', 'aes'));
+    }
     // Display the create form
     public function create()
     {

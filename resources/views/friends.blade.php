@@ -17,34 +17,21 @@
             <!-- Larger Card Container with Shadow and Rounded Corners -->
             <div id="mycard" class="bg-white shadow-lg rounded-lg p-8 max-w-5xl mx-auto">
                 <!-- User Card 1 -->
+                @foreach($usernames as $username)
                 <div class="border-b border-gray-200 mb-6 pb-4">
                     <div class="flex justify-between items-center">
-                        <div class="text-lg font-semibold text-gray-700">SampleUser1</div>
+                        <div class="text-lg font-semibold text-gray-700">{{ $username->name }}</div>
                         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-2 lg:mt-0">
-                            <a href="/data/firstname" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View First Name</a>
-                            <a href="/data/lastname" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Last Name</a>
-                            <a href="/data/nik" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View NIK</a>
-                            <a href="/data/idcard" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View ID Card</a>
-                            <a href="/data/document" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Document File</a>
-                            <a href="/data/video" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Video File</a>
+                            <a href="/data/firstname/{{ $username->id }}" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View First Name</a>
+                            <a href="/data/lastname/{{ $username->id }}" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Last Name</a>
+                            <a href="/data/nik/{{ $username->id }}" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View NIK</a>
+                            <a href="/data/idcard/{{ $username->id }}" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View ID Card</a>
+                            <a href="/data/document/{{ $username->id }}" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Document File</a>
+                            <a href="/data/video/{{ $username->id }}" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Video File</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- User Card 2 -->
-                <div class="border-b border-gray-200 mb-6 pb-4">
-                    <div class="flex justify-between items-center">
-                        <div class="text-lg font-semibold text-gray-700">SampleUser2</div>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-2 lg:mt-0">
-                            <a href="#" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View First Name</a>
-                            <a href="#" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Last Name</a>
-                            <a href="#" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View NIK</a>
-                            <a href="#" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View ID Card</a>
-                            <a href="#" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Document File</a>
-                            <a href="#" class="btn btn-primary text-xs py-1.5 px-2.5 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">View Video File</a>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
 
                 <!-- Additional static user cards if needed -->
             </div>

@@ -8,9 +8,7 @@ Route::get('/', function () {
     return view('landing_page');
 });
 
-Route::get('/friends', function () {
-    return view('friends');
-});
+
 
 Route::get('/inbox', function () {
     return view('inbox');
@@ -46,6 +44,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/download/{algo}/{type}/{id}', [FileEncryptionController::class, 'download'])->name('file.download');
 
+    Route::get('/friends', [FileEncryptionController::class, 'seeFriends'])->name('friends');
 
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
