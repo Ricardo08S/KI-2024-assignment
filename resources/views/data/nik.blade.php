@@ -41,8 +41,8 @@
 
                 <!-- Decrypted Data Display Section -->
                 <div id="hiddendata" class="p-4 bg-gray-100 rounded-lg visually-hidden">
-                    <label class="block font-bold mb-2 text-lg">Here is SampleUser's First Name</label>
-                    <p class="text-muted">[Decrypted First Name Data Here]</p>
+                    <label class="block font-bold mb-2 text-lg">Here is SampleUser's NIK</label>
+                    <p class="text-muted">[Decrypted NIK Data Here]</p>
                 </div>
             </div>
         </div>
