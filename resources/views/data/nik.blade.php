@@ -1,8 +1,11 @@
 <x-app-layout>
+    @php
+    $FileEncryptionController = app('App\Http\Controllers\FileEncryptionController');
+@endphp
     <div class="py-12">
         <div class="container mx-auto sm:px-6 lg:px-8">
             <div class="text-center mb-5" style="margin-top: 30px">
-                <h1 class="text-3xl font-bold mb-4">SampleUser's NIK</h1>
+                <h1 class="text-3xl font-bold mb-4">{{$user->name}}'s NIK</h1>
             </div>
 
             <!-- Card Container with Shadow and Rounded Corners -->
@@ -10,7 +13,7 @@
                 
                 <!-- User Information Header -->
                 <div class="border-b border-gray-200 mb-6 pb-4 text-center">
-                    <h2 class="text-lg font-semibold text-gray-700">Request Data for: SampleUser</h2>
+                    <h2 class="text-lg font-semibold text-gray-700">Request Data for: NIK</h2>
                 </div>
 
                 <!-- Decryption Key Input Section -->
