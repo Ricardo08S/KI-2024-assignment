@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DataController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\FileEncryptionController;
 use Illuminate\Support\Facades\Route;
@@ -34,22 +35,29 @@ Route::get('/data/video', function () {
 });
 
 Route::middleware(['auth'])->group(function () {
+    // Tampilan Dashboard
     Route::get('/dashboard', [FileEncryptionController::class, 'dashboard'])->name('dashboard');
 
+    // 
     Route::get('/biodata/create', [FileEncryptionController::class, 'create'])->name('biodata.create');
     Route::post('/biodata/create', [FileEncryptionController::class, 'store']);
-
     Route::get('/biodata/update', [FileEncryptionController::class, 'edit']);
     Route::post('/biodata/update', [FileEncryptionController::class, 'update']);
 
     Route::get('/download/{algo}/{type}/{id}', [FileEncryptionController::class, 'download'])->name('file.download');
-
-    Route::get('/friends', [FileEncryptionController::class, 'seeFriends'])->name('friends');
-
-
+    
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/friends', [FileEncryptionController::class, 'seeFriends'])->name('friends');
+
+    Route::get('/data/firstname/{id}', [DataController::class, 'firstname']);
+    Route::get('/data/lastname/{id}', [DataController::class, 'lastname']);
+    Route::get('/data/nik/{id}', [DataController::class, 'nik']);
+    Route::get('/data/idcard/{id}', [DataController::class, 'idcard']);
+    Route::get('/data/document/{id}', [DataController::class, 'document']);
+    Route::get('/data/video/{id}', [DataController::class, 'video']);
 });
 
 require __DIR__ . '/auth.php';
