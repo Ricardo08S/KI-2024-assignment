@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\ResponseMail;
-use App\Models\Mails;
-use Illuminate\Support\Facades\Auth;
 use App\Models\Aes;
 use App\Models\Des;
 use App\Models\Rc4;
 use App\Models\User;
+use App\Models\Mails;
+use App\Mail\ResponseMail;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use App\Http\Requests\StoremailRequest;
 use App\Http\Requests\UpdatemailRequest;
 use Illuminate\Support\Facades\Redirect;
@@ -40,9 +41,11 @@ class MailController extends Controller
         ->join('users', 'mails.client_user_id', '=', 'users.id')
         ->select(
             'mails.id as mail_id',
-            'mails.filetype', 
-            'users.id as user_id',
-            'users.name as user_name'
+            'mails.filetype',
+            'users.id as req_user_id',
+            'mails.owner_user_id as user_id',
+            'users.name as user_name',
+            'users.email as user_email'
         )
         ->get();
         return view('inbox', compact('mails'));
@@ -95,7 +98,7 @@ class MailController extends Controller
 
         $body = base64_encode($encrypted);
 
-        Mails::to($requesting_user->email)->send(new ResponseMail($subject, $body));
+        Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
         return redirect()->back();
     }
@@ -114,7 +117,7 @@ class MailController extends Controller
 
         $body = base64_encode($encrypted);
 
-        Mails::to($requesting_user->email)->send(new ResponseMail($subject, $body));
+        Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
         return redirect()->back();
     }    
@@ -133,7 +136,7 @@ class MailController extends Controller
 
         $body = base64_encode($encrypted);
 
-        Mails::to($requesting_user->email)->send(new ResponseMail($subject, $body));
+        Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
         return redirect()->back();
     }
@@ -153,7 +156,7 @@ class MailController extends Controller
 
         $body = base64_encode($encrypted);
 
-        Mails::to($requesting_user->email)->send(new ResponseMail($subject, $body));
+        Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
         return redirect()->back();
     }
@@ -173,7 +176,7 @@ class MailController extends Controller
 
         $body = base64_encode($encrypted);
 
-        Mails::to($requesting_user->email)->send(new ResponseMail($subject, $body));
+        Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
         return redirect()->back();
     }
@@ -193,7 +196,7 @@ class MailController extends Controller
 
         $body = base64_encode($encrypted);
 
-        Mails::to($requesting_user->email)->send(new ResponseMail($subject, $body));
+        Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
         return redirect()->back();
     }

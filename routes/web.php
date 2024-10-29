@@ -53,12 +53,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/data/document/{id}', [DataController::class, 'document']);
     Route::get('/data/video/{id}', [DataController::class, 'video']);
 
-    Route::post('/home/data/firstname/{id}', [DataController::class, 'decrypt_asym']);
-    Route::post('/home/data/lastname/{id}', [DataController::class, 'decrypt_asym']);
-    Route::post('/home/data/nik/{id}', [DataController::class, 'decrypt_asym']);
-    Route::post('/home/data/id_card/{id}', [DataController::class, 'decrypt_asym']);
-    Route::post('/home/data/document/{id}', [DataController::class, 'decrypt_asym']);
-    Route::post('/home/data/video/{id}', [DataController::class, 'decrypt_asym']);
+    Route::post('/data/firstnames/{id}', [DataController::class, 'decrypt_rsa']);
+    Route::post('/data/lastnames/{id}', [DataController::class, 'decrypt_rsa']);
+    Route::post('/data/niks/{id}', [DataController::class, 'decrypt_rsa']);
+    Route::post('/data/id_cards/{id}', [DataController::class, 'decrypt_rsa']);
+    Route::post('/data/documents/{id}', [DataController::class, 'decrypt_rsa']);
+    Route::post('/data/videos/{id}', [DataController::class, 'decrypt_rsa']);
     
     Route::get('/inbox', [MailController::class, 'inbox']);
     Route::post('/inbox/accept/{id}', [MailController::class, 'response_inbox']);
@@ -70,7 +70,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/mail/nik/{main_key}/{client_key}', [MailController::class, 'encrypt_nik']);
     Route::post('/mail/idcard/{main_key}/{client_key}', [MailController::class, 'encrypt_idcard'])->name('mail.idcard');
     Route::post('/mail/document/{main_key}/{client_key}', [MailController::class, 'encrypt_document']);
-    Route::post('/mail/video/{main_key}/{client_key}', [MailController::class, 'encrypt_video']);
+    Route::post('/mail/video/{main_key}/{client_key}', [MailController::class, 'encrypt_video'])->name('mail.video');
 });
 
 require __DIR__ . '/auth.php';

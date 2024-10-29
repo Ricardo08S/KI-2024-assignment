@@ -8,15 +8,15 @@ use App\Models\Des;
 use App\Models\Rc4;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use phpseclib3\Crypt\RSA;
 
 class DataController extends Controller
 {
 
-    public function decrypt_RSA(Request $request){
+    public function decrypt_rsa(Request $request){
         $private = Auth::user()->private_key;
         $decrypted = null;
         $success = openssl_private_decrypt(base64_decode($request->encsymkey), $decrypted, $private, OPENSSL_PKCS1_PADDING);
-
         if ($success) {
             $response = ['status' => 'success', 'decrypted' => $decrypted];
         } else {
@@ -25,6 +25,11 @@ class DataController extends Controller
 
         return response()->json($response);
     }
+
+    public function temp(Request $request){
+        return response()->json($request);
+    }
+
     public function firstname($id)
     {
         $user = User::where('id', $id)->first();
