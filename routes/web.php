@@ -65,11 +65,11 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/inbox/reject/{id}', [MailController::class, 'destroy']);
     Route::post('/data/{filetype}/{id}', [MailController::class, 'create_inbox']);
 
-    Route::post('/mail/firstname/{main_key}/{client_key}', [MailController::class, 'encrypt_firstname']);
-    Route::post('/mail/lastname/{main_key}/{client_key}', [MailController::class, 'encrypt_lastname']);
-    Route::post('/mail/nik/{main_key}/{client_key}', [MailController::class, 'encrypt_nik']);
+    Route::post('/mail/firstname/{main_key}/{client_key}', [MailController::class, 'encrypt_firstname'])->name('mail.firstname');
+    Route::post('/mail/lastname/{main_key}/{client_key}', [MailController::class, 'encrypt_lastname'])->name('mail.lastname');
+    Route::post('/mail/nik/{main_key}/{client_key}', [MailController::class, 'encrypt_nik'])->name('mail.nik');
     Route::post('/mail/idcard/{main_key}/{client_key}', [MailController::class, 'encrypt_idcard'])->name('mail.idcard');
-    Route::post('/mail/document/{main_key}/{client_key}', [MailController::class, 'encrypt_document']);
+    Route::post('/mail/document/{main_key}/{client_key}', [MailController::class, 'encrypt_document'])->name('mail.document');
     Route::post('/mail/video/{main_key}/{client_key}', [MailController::class, 'encrypt_video'])->name('mail.video');
 });
 

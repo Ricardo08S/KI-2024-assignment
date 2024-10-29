@@ -60,6 +60,7 @@ class DataController extends Controller
 
     public function document($id)
     {
+        $aes = Aes::where('user_id', Auth::user()->id)->get();
         $user = User::where('id', $id)->first();
         $aesuser = Aes::where('id', $id)->first();
         return view('data.document', compact('aes', 'user', 'aesuser'));

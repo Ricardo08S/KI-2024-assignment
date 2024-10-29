@@ -1,6 +1,6 @@
 <x-app-layout>
     @php
-    $FileEncryptionController = app('App\Http\Controllers\FileEncryptionController');
+    $mailController = app('App\Http\Controllers\MailController');
 @endphp
     <div class="py-12">
         <div class="container mx-auto sm:px-6 lg:px-8">
@@ -19,20 +19,22 @@
                 <!-- Decryption Key Input Section -->
                 <div class="mb-6 p-4 bg-gray-100 rounded-lg">
                     <label class="block font-bold mb-2 text-lg">Decrypt Key from Your Email</label>
-                    <textarea id="encsymkey" rows="4" class="w-full border rounded-lg p-3 mb-4" placeholder="Enter the key from your email"></textarea>
+                    <textarea id="encsymkey" name="encsymkey" rows="4" class="w-full border rounded-lg p-3 mb-4" placeholder="Enter the key from your email" value=""></textarea>
+
                     <button id="submitButton1" class="w-full btn btn-primary text-lg py-2 rounded bg-blue-500 text-white hover:bg-blue-600">Submit</button>
                 </div>
 
                 <!-- Symmetric Key Output Section -->
                 <div class="mb-6 p-4 bg-gray-100 rounded-lg">
                     <label class="block font-bold mb-2 text-lg">Here is Your Symmetric Key</label>
-                    <textarea id="outputTextarea" class="w-full border rounded-lg p-3" rows="2" readonly></textarea>
+                    <textarea id="outputTextarea" class="w-full border rounded-lg p-3 form-control" rows="2" readonly></textarea>
                 </div>
 
                 <!-- Symmetric Key Verification Section -->
                 <div class="mb-6 p-4 bg-gray-100 rounded-lg">
                     <label class="block font-bold mb-2 text-lg">Symmetric Key</label>
                     <textarea id="symkey" rows="4" class="w-full border rounded-lg p-3 mb-4" placeholder="Enter the symmetric key"></textarea>
+                    <input type="hidden" class="form-control" id="realsymkey" value="{{$user->key}}">
                     <button id="submitButton2" class="w-full btn btn-primary text-lg py-2 rounded bg-blue-500 text-white hover:bg-blue-600">Verify</button>
                 </div>
 
@@ -47,9 +49,13 @@
                 </form>
 
                 <!-- Decrypted Data Display Section -->
-                <div id="hiddendata" class="p-4 bg-gray-100 rounded-lg visually-hidden">
-                    <label class="block font-bold mb-2 text-lg">Here is SampleUser's NIK</label>
-                    <p class="text-muted">[Decrypted NIK Data Here]</p>
+                <div class="form-group mb-2 p-2 d-block visually-hidden" id="hiddendata">
+                    <label class="fw-bold mb-2" style="font-size: 20px;">Here is {{$user->name}}'s NIK</label>
+                    @php
+                        $ckey = $user->key;
+                        $ckey = str_replace('/', '', $ckey);
+                    @endphp
+                    <a href="/download/aes/nik/{{$user->id}}/{{$ckey}}" class="btn btn-primary btn-sm">Download</a>
                 </div>
             </div>
         </div>
@@ -59,23 +65,40 @@
 <script>
     document.getElementById('submitButton1').addEventListener('click', function() {
         var inputValue = document.getElementById('encsymkey').value;
-
+        console.log(inputValue)
         if (inputValue.trim() !== '') {
-            // Simulasi respons dekripsi tanpa backend
-            document.getElementById('outputTextarea').value = "Decrypted Symmetric Key";
+            $.ajax({
+                url: '/data/niks/{{$user->id}}',
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    encsymkey: inputValue
+                },
+                success: function(response) {
+                    console.log(response);
+                    document.getElementById('outputTextarea').value = response.decrypted;
+                },
+                error: function(error) {
+                    console.log(error);
+                }
+            });
         }
     });
 
     document.getElementById('submitButton2').addEventListener('click', function() {
         var inputValue = document.getElementById('symkey').value;
-        var simulatedKey = "Decrypted Symmetric Key";
+        var realsymkey = document.getElementById('realsymkey').value;
         var hiddenDataDiv = document.getElementById('hiddendata');
 
-        // Simulasi verifikasi kunci simetris tanpa backend
-        if (inputValue === simulatedKey) {
-            hiddenDataDiv.classList.remove('visually-hidden');
-        } else {
-            hiddenDataDiv.classList.add('visually-hidden');
+        if (inputValue == realsymkey) {
+            if (hiddenDataDiv.classList.contains('visually-hidden')) {
+                hiddenDataDiv.classList.remove('visually-hidden');
+            }
+        }
+        else {
+            if (!hiddenDataDiv.classList.contains('visually-hidden')) {
+                hiddenDataDiv.classList.add('visually-hidden');
+            }
         }
     });
 </script>

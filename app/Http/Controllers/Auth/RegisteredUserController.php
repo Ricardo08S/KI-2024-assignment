@@ -36,7 +36,7 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()]
         ]);
 
-        $private = RSA::createKey();
+        $private = RSA::createKey(4096);
         $public = $private->getPublicKey();
 
 
