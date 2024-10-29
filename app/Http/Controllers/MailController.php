@@ -87,16 +87,31 @@ class MailController extends Controller
     public function encrypt_firstname($requested_id, $requesting_id) {
         $requesting_user = User::find($requesting_id);
         $public_key = $requesting_user->public_key;
-        
+
         $requested_user = AES::find($requested_id);
-        $firstname_id = $requested_user->key;
-        $encrypted = null;
+        $key = $requested_user->key;
+        $iv_key = $requested_user->iv;
+
+        $encrypted_key = null;
+        $encrypted_iv_key = null;
+        
         $this->accRequest($requested_id, $requesting_id, 'firstname');
-        $success = openssl_public_encrypt($firstname_id, $encrypted, $public_key, OPENSSL_PKCS1_PADDING);
 
-        $subject = 'Requested Key';
+        $success_key = openssl_public_encrypt($key, $encrypted_key, $public_key, OPENSSL_PKCS1_PADDING);
+        $success_iv_key = openssl_public_encrypt($iv_key, $encrypted_iv_key, $public_key, OPENSSL_PKCS1_PADDING);
 
-        $body = base64_encode($encrypted);
+        if (!$success_key || !$success_iv_key) {
+            return response()->json(['status' => 'error', 'message' => 'Failed to encrypt key or iv_key']);
+        }
+    
+        $encrypted_key_base64 = base64_encode($encrypted_key);
+        $encrypted_iv_key_base64 = base64_encode($encrypted_iv_key);
+
+        $subject = 'Accepted Request to see '. $requested_user->name . '\'s Firstname Keys';
+        $body = json_encode([
+            'encrypted_key' => $encrypted_key_base64,
+            'encrypted_iv_key' => $encrypted_iv_key_base64
+        ]);
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
@@ -126,7 +141,7 @@ class MailController extends Controller
         $encrypted_key_base64 = base64_encode($encrypted_key);
         $encrypted_iv_key_base64 = base64_encode($encrypted_iv_key);
     
-        $subject = 'Requested Keys';
+        $subject = 'Accepted Request to see '. $requested_user->name . '\'s Lastname Keys';
         $body = json_encode([
             'encrypted_key' => $encrypted_key_base64,
             'encrypted_iv_key' => $encrypted_iv_key_base64
@@ -143,14 +158,29 @@ class MailController extends Controller
         $public_key = $requesting_user->public_key;
         
         $requested_user = AES::find($requested_id);
-        $nik_id = $requested_user->key;
-        $encrypted = null;
+        $key = $requested_user->key;
+        $iv_key = $requested_user->iv;
+
+        $encrypted_key = null;
+        $encrypted_iv_key = null;
+
         $this->accRequest($requested_id, $requesting_id, 'nik');
-        $success = openssl_public_encrypt($nik_id, $encrypted, $public_key, OPENSSL_PKCS1_PADDING);
 
-        $subject = 'Requested Key';
+        $success_key = openssl_public_encrypt($key, $encrypted_key, $public_key, OPENSSL_PKCS1_PADDING);
+        $success_iv_key = openssl_public_encrypt($iv_key, $encrypted_iv_key, $public_key, OPENSSL_PKCS1_PADDING);
 
-        $body = base64_encode($encrypted);
+        if (!$success_key || !$success_iv_key) {
+            return response()->json(['status' => 'error', 'message' => 'Failed to encrypt key or iv_key']);
+        }
+
+        $encrypted_key_base64 = base64_encode($encrypted_key);
+        $encrypted_iv_key_base64 = base64_encode($encrypted_iv_key);
+
+        $subject = 'Accepted Request to see '. $requested_user->name . '\'s NIK Keys';
+        $body = json_encode([
+            'encrypted_key' => $encrypted_key_base64,
+            'encrypted_iv_key' => $encrypted_iv_key_base64
+        ]);
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
@@ -162,15 +192,29 @@ class MailController extends Controller
         $public_key = $requesting_user->public_key;
         
         $requested_user = AES::find($requested_id);
-        $id_card_id = $requested_user->key;
-        $encrypted = null;
+        $key = $requested_user->key;
+        $iv_key = $requested_user->iv;
+    
+        $encrypted_key = null;
+        $encrypted_iv_key = null;
 
         $this->accRequest($requested_id, $requesting_id, 'idcard');
-        $success = openssl_public_encrypt($id_card_id, $encrypted, $public_key, OPENSSL_PKCS1_PADDING);
-
-        $subject = 'Requested Key';
-
-        $body = base64_encode($encrypted);
+        
+        $success_key = openssl_public_encrypt($key, $encrypted_key, $public_key, OPENSSL_PKCS1_PADDING);
+        $success_iv_key = openssl_public_encrypt($iv_key, $encrypted_iv_key, $public_key, OPENSSL_PKCS1_PADDING);
+    
+        if (!$success_key || !$success_iv_key) {
+            return response()->json(['status' => 'error', 'message' => 'Failed to encrypt key or iv_key']);
+        }
+    
+        $encrypted_key_base64 = base64_encode($encrypted_key);
+        $encrypted_iv_key_base64 = base64_encode($encrypted_iv_key);
+    
+        $subject = 'Accepted Request to see '. $requested_user->name . '\'s ID Card Keys';
+        $body = json_encode([
+            'encrypted_key' => $encrypted_key_base64,
+            'encrypted_iv_key' => $encrypted_iv_key_base64
+        ]);
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
@@ -182,15 +226,29 @@ class MailController extends Controller
         $public_key = $requesting_user->public_key;
         
         $requested_user = AES::find($requested_id);
-        $document_id = $requested_user->key;
-        $encrypted = null;
+        $key = $requested_user->key;
+        $iv_key = $requested_user->iv;
+    
+        $encrypted_key = null;
+        $encrypted_iv_key = null;
 
         $this->accRequest($requested_id, $requesting_id, 'document');
-        $success = openssl_public_encrypt($document_id, $encrypted, $public_key, OPENSSL_PKCS1_PADDING);
-
-        $subject = 'Requested Key';
-
-        $body = base64_encode($encrypted);
+        
+        $success_key = openssl_public_encrypt($key, $encrypted_key, $public_key, OPENSSL_PKCS1_PADDING);
+        $success_iv_key = openssl_public_encrypt($iv_key, $encrypted_iv_key, $public_key, OPENSSL_PKCS1_PADDING);
+    
+        if (!$success_key || !$success_iv_key) {
+            return response()->json(['status' => 'error', 'message' => 'Failed to encrypt key or iv_key']);
+        }
+    
+        $encrypted_key_base64 = base64_encode($encrypted_key);
+        $encrypted_iv_key_base64 = base64_encode($encrypted_iv_key);
+    
+        $subject = 'Accepted Request to see '. $requested_user->name . '\'s Document Keys';
+        $body = json_encode([
+            'encrypted_key' => $encrypted_key_base64,
+            'encrypted_iv_key' => $encrypted_iv_key_base64
+        ]);
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
@@ -202,15 +260,29 @@ class MailController extends Controller
         $public_key = $requesting_user->public_key;
         
         $requested_user = AES::find($requested_id);
-        $video_id = $requested_user->key;
-        $encrypted = null;
+        $key = $requested_user->key;
+        $iv_key = $requested_user->iv;
+
+        $encrypted_key = null;
+        $encrypted_iv_key = null;
 
         $this->accRequest($requested_id, $requesting_id, 'video');
-        $success = openssl_public_encrypt($video_id, $encrypted, $public_key, OPENSSL_PKCS1_PADDING);
 
-        $subject = 'Requested Key';
+        $success_key = openssl_public_encrypt($key, $encrypted_key, $public_key, OPENSSL_PKCS1_PADDING);
+        $success_iv_key = openssl_public_encrypt($iv_key, $encrypted_iv_key, $public_key, OPENSSL_PKCS1_PADDING);
 
-        $body = base64_encode($encrypted);
+        if (!$success_key || !$success_iv_key) {
+            return response()->json(['status' => 'error', 'message' => 'Failed to encrypt key or iv_key']);
+        }
+
+        $encrypted_key_base64 = base64_encode($encrypted_key);
+        $encrypted_iv_key_base64 = base64_encode($encrypted_iv_key);
+
+        $subject = 'Accepted Request to see '. $requested_user->name . '\'s Video Keys';
+        $body = json_encode([
+            'encrypted_key' => $encrypted_key_base64,
+            'encrypted_iv_key' => $encrypted_iv_key_base64
+        ]);
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         

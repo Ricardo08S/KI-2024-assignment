@@ -56,7 +56,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/data/firstnames/{id}', [DataController::class, 'decrypt_rsa']);
     Route::post('/data/lastnames/{id}', [DataController::class, 'decrypt_rsa']);
     Route::post('/data/niks/{id}', [DataController::class, 'decrypt_rsa']);
-    Route::post('/data/id_cards/{id}', [DataController::class, 'decrypt_rsa']);
+    Route::post('/data/idcards/{id}', [DataController::class, 'decrypt_rsa']);
     Route::post('/data/documents/{id}', [DataController::class, 'decrypt_rsa']);
     Route::post('/data/videos/{id}', [DataController::class, 'decrypt_rsa']);
     
