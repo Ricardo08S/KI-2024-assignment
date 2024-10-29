@@ -96,7 +96,7 @@ class DataController extends Controller
             ->first();
              
         if ((!$Acc && $id !== Auth::user()->id) || !$Acc) {
-            return abort(403, 'Request is Not yet accepted');
+            return abort(403, 'Request is Not yet accepted / expired');
         }
 
         Mails::where('owner_user_id', $id)

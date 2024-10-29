@@ -48,8 +48,6 @@ class RegisteredUserController extends Controller
             'public_key' => $public
         ]);
 
-        // dd($private, $public);   
-
         event(new Registered($user));
 
         Auth::login($user);
