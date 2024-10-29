@@ -15,7 +15,7 @@
                 @forelse ( $mails as $mail )
                 <div class="border-b border-gray-200 mb-6 pb-4">
                     <div class="flex justify-between items-center">
-                        <div class="text-lg font-semibold text-gray-700">{{ $mail }} is requesting your {{ $mail->filetype }}</div>
+                        <div class="text-lg font-semibold text-gray-700">{{ $mail->user_name }} is requesting your {{ $mail->filetype }}</div>
                         <div class="mt-2 lg:mt-0">
                             <form action="{{route('mail.'.$mail->filetype, ['main_key' => $mail->user_id, 'client_key' => $mail->req_user_id])}}" method="POST" enctype="multipart/form-data">
                                 @csrf

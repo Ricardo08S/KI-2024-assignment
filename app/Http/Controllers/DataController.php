@@ -7,6 +7,7 @@ use App\Models\Aes;
 use App\Models\Des;
 use App\Models\Rc4;
 use App\Models\User;
+use App\Models\Mails;
 use Illuminate\Support\Facades\Auth;
 use phpseclib3\Crypt\RSA;
 
@@ -26,8 +27,86 @@ class DataController extends Controller
         return response()->json($response);
     }
 
-    public function temp(Request $request){
-        return response()->json($request);
+    public function getUserData($filetype, $id)
+    {
+        $validFileTypes = ['first_name', 'last_name', 'nik'];
+
+        if (!in_array($filetype, $validFileTypes)) {
+            return response()->json(['error' => 'Invalid file type'], 400);
+        }
+
+        $hasAccess = Mails::where('owner_user_id', $id)
+                    ->where('client_user_id', Auth::user()->id)
+                    ->where('filetype', $filetype)
+                    ->where('accepted', true)
+                    ->exists();
+
+        if (!$hasAccess) {
+            return response()->json(['error' => 'Unauthorized access to ' . $filetype], 403);
+        }
+
+        $user = User::select($filetype, 'aes_key', 'aes_iv')->find($id);
+
+        if (!$user) {
+            return response()->json(['error' => 'User not found'], 404);
+        }
+
+        $key = hex2bin($user->aes_key);
+        $iv = hex2bin($user->aes_iv);
+        $decryptedData = $this->AESdecrypt($user->$filetype, $key, $iv);
+
+        return response()->json([$filetype => $decryptedData]);
+    }
+
+
+    public function download($algo, $type, $id)
+    {
+        if (!in_array($type, ['id_card', 'document', 'video'])) {
+            return abort(403, 'Invalid file type');
+        }
+
+        $Acc = Mails::where('owner_user_id', $id)
+            ->where('client_user_id', Auth::user()->id)
+            ->where('filetype', $type)
+            ->where('accepted', true)
+            ->first();
+        
+        if ((!$Acc && $id !== Auth::user()->id) || !$Acc) {
+            return abort(403);
+        }
+
+        Mails::where('owner_user_id', $id)
+            ->where('client_user_id', Auth::user()->id)
+            ->where('filetype', $type)
+            ->where('accepted', true)
+            ->delete();
+
+        $model = null;
+        $file_column = null;
+
+        $model = Aes::findOrFail($id);
+        
+        if ($type == 'id_card') {
+            $file_column = 'id_card';
+        } elseif ($type == 'document') {
+            $file_column = 'document_file';
+        } elseif ($type == 'video') {
+            $file_column = 'video_file';
+        }
+
+        $file_path = storage_path('app/public/' . $type . '/' . $algo . '/' . $model->$file_column);
+
+        $decrypted_content = $this->AESdecrypt(file_get_contents($file_path), hex2bin($model->key), hex2bin(string: $model->iv));
+
+        $temp_path = storage_path('app/public/' . $model->$file_column);
+        file_put_contents($temp_path, $decrypted_content);
+
+        return response()->download($temp_path)->deleteFileAfterSend(true);
+    }
+
+    public function AESdecrypt($ciphertext, $key, $iv)
+    {
+        return openssl_decrypt($ciphertext, 'aes-256-cbc', $key, 0, $iv);
     }
 
     public function firstname($id)

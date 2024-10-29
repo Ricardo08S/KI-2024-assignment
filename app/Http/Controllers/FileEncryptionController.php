@@ -15,20 +15,19 @@ use Illuminate\Support\Facades\Config;
 
 class FileEncryptionController extends Controller
 {
-    // Display dashboard with AES, DES, and RC4 records for the authenticated user
     public function dashboard()
-{
-    $aes = Aes::where('user_id', Auth::user()->id)->first();
-    $des = Des::where('user_id', Auth::user()->id)->first();
-    $rc4 = Rc4::where('user_id', Auth::user()->id)->first();
+    {
+        $aes = Aes::where('user_id', Auth::user()->id)->first();
+        $des = Des::where('user_id', Auth::user()->id)->first();
+        $rc4 = Rc4::where('user_id', Auth::user()->id)->first();
 
-    // Decrypt first_name and last_name for AES
-    $decrypted_aes_fullname = $aes ? $this->AESdecrypt($aes->first_name, hex2bin($aes->key), hex2bin($aes->iv)) . ' ' . $this->AESdecrypt($aes->last_name, hex2bin($aes->key), hex2bin($aes->iv)) : null;
-    // Check if biodata is complete
-    $is_biodata_complete = $aes || $des || $rc4;
 
-    return view('dashboard', compact('aes', 'des', 'rc4', 'is_biodata_complete', 'decrypted_aes_fullname'));
-}
+        $decrypted_aes_fullname = $aes ? $this->AESdecrypt($aes->first_name, hex2bin($aes->key), hex2bin($aes->iv)) . ' ' . $this->AESdecrypt($aes->last_name, hex2bin($aes->key), hex2bin($aes->iv)) : null;
+
+        $is_biodata_complete = $aes || $des || $rc4;
+
+        return view('dashboard', compact('aes', 'des', 'rc4', 'is_biodata_complete', 'decrypted_aes_fullname'));
+    }
 
     public function seeFriends()
     {
@@ -39,7 +38,6 @@ class FileEncryptionController extends Controller
                             ->get();
         return view('friends', compact('usernames', 'aes'));
     }
-    // Display the create form
     public function create()
     {
         $aes = Aes::where('user_id', Auth::user()->id)->get();
@@ -51,15 +49,12 @@ class FileEncryptionController extends Controller
 
     public function edit()
     {
-        // Fetch encrypted data for the authenticated user
         $aes = Aes::where('user_id', Auth::user()->id)->firstOrFail();
 
-        // Decrypt the first name, last name, and NIK
         $decrypted_first_name = $this->AESdecrypt($aes->first_name, hex2bin($aes->key), hex2bin($aes->iv));
         $decrypted_last_name = $this->AESdecrypt($aes->last_name, hex2bin($aes->key), hex2bin($aes->iv));
         $decrypted_nik = $this->AESdecrypt($aes->nik, hex2bin($aes->key), hex2bin($aes->iv));
 
-        // Pass decrypted values to the view
         return view('biodata.update', compact('decrypted_first_name', 'decrypted_last_name', 'decrypted_nik'));
     }
 
@@ -71,7 +66,6 @@ class FileEncryptionController extends Controller
         }
     }
 
-    // Store encrypted files and data (AES, DES, RC4)
     public function store(Request $request)
     {
         $request->validate([
@@ -96,7 +90,6 @@ class FileEncryptionController extends Controller
         $this->ensureDirectoryExists('app/public/video/des/');
         $this->ensureDirectoryExists('app/public/video/rc4/');
 
-        // File handling
         $id_card_file = $request->file('id_card');
         $document_file = $request->file('document_file');
         $video_file = $request->file('video_file');
@@ -105,7 +98,6 @@ class FileEncryptionController extends Controller
         $document_new = date('ymdhis') . "." . $document_file->extension();
         $video_new = date('ymdhis') . "." . $video_file->extension();
 
-        // Store the files temporarily
         $id_card_file->storeAs('public/id_card/aes', $id_card_new);
         $id_card_file->storeAs('public/id_card/des', $id_card_new);
         $id_card_file->storeAs('public/id_card/rc4', $id_card_new);
@@ -116,29 +108,24 @@ class FileEncryptionController extends Controller
         $video_file->storeAs('public/video/des', $video_new);
         $video_file->storeAs('public/video/rc4', $video_new);
 
-        // Generate keys and IVs for encryption
-        $key_des = random_bytes(16); // DES key (56-bit or 7 bytes)
-        $iv_des = random_bytes(8);  // DES IV
-        $key_rc4 = Str::random(16); // RC4 key
-        $key_aes = random_bytes(32); // AES key for CBC mode
-        $iv_aes = random_bytes(16); // AES IV
+        $key_des = random_bytes(16);
+        $iv_des = random_bytes(8);
+        $key_rc4 = Str::random(16);
+        $key_aes = random_bytes(32);
+        $iv_aes = random_bytes(16);
 
-        // Encrypt individual fields for AES
         $first_name_aes = $this->AESencrypt($request->first_name, 0, $key_aes, $iv_aes);
         $last_name_aes = $this->AESencrypt($request->last_name, 0, $key_aes, $iv_aes);
         $nik_aes = $this->AESencrypt($request->nik, 0, $key_aes, $iv_aes);
 
-        // Encrypt individual fields for DES
         $first_name_des = $this->Desencrypt($request->first_name, 0, $key_des, $iv_des);
         $last_name_des = $this->Desencrypt($request->last_name, 0, $key_des, $iv_des);
         $nik_des = $this->Desencrypt($request->nik, 0, $key_des, $iv_des);
 
-        // Encrypt individual fields for RC4
         $first_name_rc4 = $this->Rc4encrypt($request->first_name, 0, $key_rc4);
         $last_name_rc4 = $this->Rc4encrypt($request->last_name, 0, $key_rc4);
         $nik_rc4 = $this->Rc4encrypt($request->nik, 0, $key_rc4);
 
-        // Encrypt and store files (same encryption logic applies)
         $this->AESencrypt(storage_path('app/public/id_card/aes/' . $id_card_new), 1, $key_aes, $iv_aes);
         $this->AESencrypt(storage_path('app/public/document/aes/' . $document_new), 1, $key_aes, $iv_aes);
         $this->AESencrypt(storage_path('app/public/video/aes/' . $video_new), 1, $key_aes, $iv_aes);
@@ -151,7 +138,6 @@ class FileEncryptionController extends Controller
         $this->RC4encrypt(storage_path('app/public/document/rc4/' . $document_new), 1, $key_rc4);
         $this->RC4encrypt(storage_path('app/public/video/rc4/' . $video_new), 1, $key_rc4);
 
-        // Save AES encrypted data
         Aes::create([
             'first_name' => $first_name_aes,
             'last_name' => $last_name_aes,
@@ -164,7 +150,6 @@ class FileEncryptionController extends Controller
             'user_id' => Auth::id(),
         ]);
 
-        // Save DES encrypted data
         Des::create([
             'first_name' => base64_encode($first_name_des),
             'last_name' => base64_encode($last_name_des),
@@ -177,7 +162,6 @@ class FileEncryptionController extends Controller
             'user_id' => Auth::id(),
         ]);
 
-        // Save RC4 encrypted data
         Rc4::create([
             'first_name' => base64_encode($first_name_rc4),
             'last_name' => base64_encode($last_name_rc4),
@@ -216,12 +200,10 @@ class FileEncryptionController extends Controller
         $this->ensureDirectoryExists('app/public/video/des/');
         $this->ensureDirectoryExists('app/public/video/rc4/');
         
-        // Retrieve existing records
         $aes = Aes::where('user_id', Auth::user()->id)->firstOrFail();
         $des = Des::where('user_id', Auth::user()->id)->firstOrFail();
         $rc4 = Rc4::where('user_id', Auth::user()->id)->firstOrFail();
         
-        // Encrypt and update first_name, last_name, and nik
         $first_name_aes = $this->AESencrypt($request->first_name, 0, hex2bin($aes->key), hex2bin($aes->iv));
         $last_name_aes = $this->AESencrypt($request->last_name, 0, hex2bin($aes->key), hex2bin($aes->iv));
         $nik_aes = $this->AESencrypt($request->nik, 0, hex2bin($aes->key), hex2bin($aes->iv));
@@ -234,7 +216,6 @@ class FileEncryptionController extends Controller
         $last_name_rc4 = $this->Rc4encrypt($request->last_name, 0, $rc4->key);
         $nik_rc4 = $this->Rc4encrypt($request->nik, 0, $rc4->key);
         
-        // Update the encrypted data in the database
         $aes->first_name = $first_name_aes;
         $aes->last_name = $last_name_aes;
         $aes->nik = $nik_aes;
@@ -247,7 +228,6 @@ class FileEncryptionController extends Controller
         $rc4->last_name = base64_encode($last_name_rc4);
         $rc4->nik = base64_encode($nik_rc4);
         
-        // Update files if provided
         if ($request->hasFile('id_card')) {
             $id_card_file = $request->file('id_card');
             $id_card_new = date('ymdhis') . "." . $id_card_file->extension();
@@ -296,7 +276,6 @@ class FileEncryptionController extends Controller
             $rc4->video_file = $video_new;
         }
     
-        // Save the updates
         $aes->save();
         $des->save();
         $rc4->save();
@@ -305,7 +284,6 @@ class FileEncryptionController extends Controller
     }
     
 
-    // AES encryption using openssl (AES-256-CBC)
     public function AESencrypt($data, $is_file, $key, $iv)
     {
         if ($is_file == 1) {
@@ -323,28 +301,11 @@ class FileEncryptionController extends Controller
         }
     }
 
-    // AES decryption method
     public function AESdecrypt($ciphertext, $key, $iv)
     {
-        $start_usage = getrusage();
         return openssl_decrypt($ciphertext, 'aes-256-cbc', $key, 0, $iv);
-        $end_usage = getrusage();
-
-        // Output user run time and system run time from usage statistics
-        $user_time = $end_usage["ru_utime.tv_sec"] - $start_usage["ru_utime.tv_sec"];
-        $user_time += ($end_usage["ru_utime.tv_usec"] - $start_usage["ru_utime.tv_usec"]) / 1000000;
-
-        $system_time = $end_usage["ru_stime.tv_sec"] - $start_usage["ru_stime.tv_sec"];
-        $system_time += ($end_usage["ru_stime.tv_usec"] - $start_usage["ru_stime.tv_usec"]) / 1000000;
-
-        error_log("AES Decryption user run time : " . $user_time . " second");
-        error_log("AES Decryption system run time : " . $system_time . " second");
-
-        $total_time = $user_time + $system_time;
-        error_log("AES Decryption total time : " . $total_time . " second");
     }
 
-    // DES encryption using openssl_encrypt
     public function Desencrypt($data, $is_file, $key, $iv)
     {
         if ($is_file == 1) {
@@ -362,13 +323,11 @@ class FileEncryptionController extends Controller
         }
     }
 
-    // DES decryption method
     public function Desdecrypt($ciphertext, $key, $iv)
     {
         return openssl_decrypt($ciphertext, 'des-ede3-cbc', $key, OPENSSL_RAW_DATA, $iv);
     }
 
-    // RC4 encryption (custom implementation)
     public function Rc4encrypt($data, $is_file, $key)
     {
         if ($is_file == 1) {
@@ -437,14 +396,10 @@ class FileEncryptionController extends Controller
         return $plaintext;
     }
     
-    // Download encrypted files
-    // Download encrypted files and decrypt before sending
 public function download($algo, $type, $id)
 {   
-    // Change value to enable profiler
     $profileEncrypt = true;
 
-    // Start calculating usage statistics (if profiler is on)
     if($profileEncrypt){
         $start_usage = getrusage();
     }
@@ -452,7 +407,6 @@ public function download($algo, $type, $id)
     $model = null;
     $file_column = null;
 
-    // Determine model and file type
     if ($algo == 'aes') {
         $model = Aes::findOrFail($id);
     } elseif ($algo == 'des') {
@@ -461,7 +415,6 @@ public function download($algo, $type, $id)
         $model = Rc4::findOrFail($id);
     }
     
-    // Determine the file column based on type
     if ($type == 'id_card') {
         $file_column = 'id_card';
     } elseif ($type == 'document') {
@@ -472,7 +425,6 @@ public function download($algo, $type, $id)
 
     $file_path = storage_path('app/public/' . $type . '/' . $algo . '/' . $model->$file_column);
     
-    // Decrypt the file content before downloading (if profiler is on, it will decrypt more than once to get avg decrypt time)
     $decrypted_content = null;
 
     if($profileEncrypt) {     
@@ -499,11 +451,9 @@ public function download($algo, $type, $id)
         }
     }
 
-    // Save the decrypted content to a temporary file for download
     $temp_path = storage_path('app/public/' . $model->$file_column);
     file_put_contents($temp_path, $decrypted_content);
     
-    // get end time
     if($profileEncrypt) {
         $end_usage = getrusage();
 

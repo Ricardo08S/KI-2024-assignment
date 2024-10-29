@@ -59,6 +59,13 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/data/idcards/{id}', [DataController::class, 'decrypt_rsa']);
     Route::post('/data/documents/{id}', [DataController::class, 'decrypt_rsa']);
     Route::post('/data/videos/{id}', [DataController::class, 'decrypt_rsa']);
+
+    Route::post('/data/firstnames_iv/{id}', [DataController::class, 'decrypt_rsa']);
+    Route::post('/data/lastnames_iv/{id}', [DataController::class, 'decrypt_rsa']);
+    Route::post('/data/niks_iv/{id}', [DataController::class, 'decrypt_rsa']);
+    Route::post('/data/idcards_iv/{id}', [DataController::class, 'decrypt_rsa']);
+    Route::post('/data/documents_iv/{id}', [DataController::class, 'decrypt_rsa']);
+    Route::post('/data/videos_iv/{id}', [DataController::class, 'decrypt_rsa']);
     
     Route::get('/inbox', [MailController::class, 'inbox']);
     Route::post('/inbox/accept/{id}', [MailController::class, 'response_inbox']);
@@ -71,6 +78,9 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/mail/idcard/{main_key}/{client_key}', [MailController::class, 'encrypt_idcard'])->name('mail.idcard');
     Route::post('/mail/document/{main_key}/{client_key}', [MailController::class, 'encrypt_document'])->name('mail.document');
     Route::post('/mail/video/{main_key}/{client_key}', [MailController::class, 'encrypt_video'])->name('mail.video');
+
+    Route::get('/user/{filetype}/{id}', [DataController::class, 'getUserData'])->name('identitas.download_req');
+    Route::get('/download/{algo}/{type}/{id}', [DataController::class, 'download'])->name('file.download_req');
 });
 
 require __DIR__ . '/auth.php';
