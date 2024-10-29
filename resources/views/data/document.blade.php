@@ -22,6 +22,12 @@
                     <textarea id="encsymkey" name="encsymkey" rows="4" class="w-full border rounded-lg p-3 mb-4" placeholder="Enter the key from your email" value=""></textarea>
 
                     <button id="submitButton1" class="w-full btn btn-primary text-lg py-2 rounded bg-blue-500 text-white hover:bg-blue-600">Submit</button>
+                
+                    <label class="block font-bold mb-2 text-lg">Decrypt IV Key from Your Email</label>
+                    <textarea id="encivkey" name="encivkey" rows="4" class="w-full border rounded-lg p-3 mb-4" placeholder="Enter the IV key from your email" value=""></textarea>
+   
+                    <button id="submitButtonIV" class="w-full btn btn-primary text-lg py-2 rounded bg-blue-500 text-white hover:bg-blue-600">Submit</button>
+                    
                 </div>
 
                 <!-- Symmetric Key Output Section -->
@@ -30,11 +36,21 @@
                     <textarea id="outputTextarea" class="w-full border rounded-lg p-3 form-control" rows="2" readonly></textarea>
                 </div>
 
+                <div class="mb-6 p-4 bg-gray-100 rounded-lg">
+                    <label class="block font-bold mb-2 text-lg">Here is Your Decrypted IV Key</label>
+                    <textarea id="outputIvTextarea" class="w-full border rounded-lg p-3 form-control" rows="2" readonly></textarea>
+                </div>
+
                 <!-- Symmetric Key Verification Section -->
                 <div class="mb-6 p-4 bg-gray-100 rounded-lg">
                     <label class="block font-bold mb-2 text-lg">Symmetric Key</label>
                     <textarea id="symkey" rows="4" class="w-full border rounded-lg p-3 mb-4" placeholder="Enter the symmetric key"></textarea>
-                    <input type="hidden" class="form-control" id="realsymkey" value="{{$user->key}}">
+                    <input type="hidden" class="form-control" id="realsymkey" value="{{$aesuser->key}}">
+
+                    <label class="block font-bold mb-2 text-lg">IV Key</label>
+                    <textarea id="ivkey" rows="4" class="w-full border rounded-lg p-3 mb-4" placeholder="Enter the iv key"></textarea>
+                    <input type="hidden" class="form-control" id="realivkey" value="{{$aesuser->iv}}">
+
                     <button id="submitButton2" class="w-full btn btn-primary text-lg py-2 rounded bg-blue-500 text-white hover:bg-blue-600">Verify</button>
                 </div>
 
@@ -49,13 +65,13 @@
                 </form>
 
                 <!-- Decrypted Data Display Section -->
-                <div class="form-group mb-2 p-2 d-block visually-hidden" id="hiddendata">
+                <div class="form-group mb-2 p-2 d-block hidden" id="hiddendata">
                     <label class="fw-bold mb-2" style="font-size: 20px;">Here is {{$user->name}}'s Document</label>
                     @php
                         $ckey = $user->key;
                         $ckey = str_replace('/', '', $ckey);
                     @endphp
-                    <a href="/downloads/aes/document/{{$user->id}}/{{$ckey}}" class="btn btn-primary btn-sm">Download</a>
+                    <a href="/downloads/aes/document/{{$user->id}}/{{$ckey}}" class="w-full btn btn-primary text-lg py-2 rounded bg-blue-500 text-white hover:bg-blue-600">Download</a>
                 </div>
             </div>
         </div>
@@ -79,26 +95,59 @@
                     document.getElementById('outputTextarea').value = response.decrypted;
                 },
                 error: function(error) {
-                    console.log(error);
+                    if (error.status === 500) { 
+                        console.error('Decryption error:', error.responseJSON.message);
+                        alert("An error occurred during decryption. Please try again."); 
+                    } else {
+                        console.log(error);
+                    }
+                }
+            });
+        }
+    });
+
+    document.getElementById('submitButtonIV').addEventListener('click', function() {
+        var inputValue = document.getElementById('encivkey').value;
+        console.log(inputValue)
+        if (inputValue.trim() !== '') {
+            $.ajax({
+                url: '/data/documents_iv/{{$user->id}}',
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    encsymkey: inputValue
+                },
+                success: function(response) {
+                    console.log(response);
+                    document.getElementById('outputIvTextarea').value = response.decrypted;
+                },
+                error: function(error) {
+                    if (error.status === 500) { 
+                        console.error('Decryption error:', error.responseJSON.message);
+                        alert("An error occurred during decryption. Please try again."); 
+                    } else {
+                        console.log(error);
+                    }
                 }
             });
         }
     });
 
     document.getElementById('submitButton2').addEventListener('click', function() {
-        var inputValue = document.getElementById('symkey').value;
-        var realsymkey = document.getElementById('realsymkey').value;
+        var symKeyInput = document.getElementById('symkey').value.trim();
+        var ivKeyInput = document.getElementById('ivkey').value.trim();
+        var realSymKey = document.getElementById('realsymkey').value;
+        var realIvKey = document.getElementById('realivkey').value;
         var hiddenDataDiv = document.getElementById('hiddendata');
 
-        if (inputValue == realsymkey) {
-            if (hiddenDataDiv.classList.contains('visually-hidden')) {
-                hiddenDataDiv.classList.remove('visually-hidden');
-            }
-        }
-        else {
-            if (!hiddenDataDiv.classList.contains('visually-hidden')) {
-                hiddenDataDiv.classList.add('visually-hidden');
-            }
+        console.log(symKeyInput,'\n', ivKeyInput, realSymKey, realIvKey);
+        
+        if (symKeyInput === realSymKey && ivKeyInput === realIvKey && symKeyInput !== '' && ivKeyInput !== '') {
+            hiddenDataDiv.classList.remove('hidden'); 
+        } else {
+            alert("Please make sure both the symmetric key and IV key are filled in correctly.");
+            hiddenDataDiv.classList.add('hidden'); 
         }
     });
+
 </script>

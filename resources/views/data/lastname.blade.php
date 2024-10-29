@@ -76,10 +76,15 @@
                 },
                 success: function(response) {
                     console.log(response);
-                    document.getElementById('outputTextarea').value = response.decrypted;
+                    document.getElementById('outputIvTextarea').value = response.decrypted;
                 },
                 error: function(error) {
-                    console.log(error);
+                    if (error.status === 500) { 
+                        console.error('Decryption error:', error.responseJSON.message);
+                        alert("An error occurred during decryption. Please try again."); 
+                    } else {
+                        console.log(error);
+                    }
                 }
             });
         }

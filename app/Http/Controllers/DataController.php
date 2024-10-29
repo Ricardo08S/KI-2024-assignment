@@ -2,29 +2,46 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use Exception;
 use App\Models\Aes;
 use App\Models\Des;
 use App\Models\Rc4;
 use App\Models\User;
 use App\Models\Mails;
-use Illuminate\Support\Facades\Auth;
 use phpseclib3\Crypt\RSA;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
 
 class DataController extends Controller
 {
 
     public function decrypt_rsa(Request $request){
-        $private = Auth::user()->private_key;
-        $decrypted = null;
-        $success = openssl_private_decrypt(base64_decode($request->encsymkey), $decrypted, $private, OPENSSL_PKCS1_PADDING);
-        if ($success) {
-            $response = ['status' => 'success', 'decrypted' => $decrypted];
-        } else {
-            $response = ['status' => 'error', 'decrypted' => 'Failed to decrypt the symmetric key'];
-        }
+        try { 
+            $private = Auth::user()->private_key;
+            $decrypted = null;
 
-        return response()->json($response);
+            $success = openssl_private_decrypt(
+                base64_decode($request->encsymkey),
+                $decrypted,
+                $private,
+                OPENSSL_PKCS1_PADDING
+            );
+
+            if (!$success) {
+                $error = openssl_error_string();
+                throw new Exception("Decryption failed: " . $error);
+            }
+
+            return response()->json(['status' => 'success', 'decrypted' => $decrypted]);
+
+        } catch (Exception $e) {
+            Log::error('Decryption error: ' . $e->getMessage());
+            return response()->json([
+                'status' => 'error', 
+                'message' => 'Decryption failed. Please try again later.' 
+            ], 500); 
+        }
     }
 
     public function getUserData($filetype, $id)
