@@ -74,9 +74,9 @@ class MailController extends Controller
 
     public function accRequest($main_id, $client_id, $type) {
         $inbox = Mails::where('owner_user_id', $main_id)
-        ->where('client_user_id', $client_id)->where('type', $type);
+        ->where('client_user_id', $client_id)->where('filetype', $type);
         $inbox->update([
-            'accepted' => true
+            'accepted' => 1
         ]);
         return;
     }

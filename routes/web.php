@@ -68,7 +68,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/mail/firstname/{main_key}/{client_key}', [MailController::class, 'encrypt_firstname']);
     Route::post('/mail/lastname/{main_key}/{client_key}', [MailController::class, 'encrypt_lastname']);
     Route::post('/mail/nik/{main_key}/{client_key}', [MailController::class, 'encrypt_nik']);
-    Route::post('/mail/idcard/{main_key}/{client_key}', [MailController::class, 'encrypt_idcard']);
+    Route::post('/mail/idcard/{main_key}/{client_key}', [MailController::class, 'encrypt_idcard'])->name('mail.idcard');
     Route::post('/mail/document/{main_key}/{client_key}', [MailController::class, 'encrypt_document']);
     Route::post('/mail/video/{main_key}/{client_key}', [MailController::class, 'encrypt_video']);
 });

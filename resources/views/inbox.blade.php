@@ -17,7 +17,11 @@
                     <div class="flex justify-between items-center">
                         <div class="text-lg font-semibold text-gray-700">{{ $mail->user_name }} is requesting your {{ $mail->filetype }}</div>
                         <div class="mt-2 lg:mt-0">
-                            <a href="#" class="btn btn-primary text-sm py-2 px-4 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">Accept Request</a>
+                            <form action="{{route('mail.'.$mail->filetype, ['main_key' => $mail->mail_id, 'client_key' => $mail->mail_id])}}" method="POST" enctype="multipart/form-data">
+                                @csrf
+                                <button type="submit" class="btn btn-primary text-sm py-2 px-4 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">Accept Request</button>
+                            </form>
+                            {{-- <a href="#" class="btn btn-primary text-sm py-2 px-4 rounded bg-blue-500 text-white hover:bg-blue-600 text-center">Accept Request</a> --}}
                             <form action="/inbox/reject/{{ $mail->mail_id }}" method="POST" class="inline">
                                 @csrf
                                 @method('DELETE') 
