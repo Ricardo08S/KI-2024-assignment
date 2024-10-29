@@ -32,7 +32,7 @@
                     </div>
                 </div>
                 @empty
-                <h1 class="font-bold">Anda TIDAK punya teman!</h1>
+                <h1 class="font-bold">You don't have ANY Friends! (make sure your friend already uploaded their files!)</h1>
                 @endforelse
 
                 <!-- Additional static user cards if needed -->

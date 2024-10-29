@@ -71,7 +71,7 @@
                         $ckey = $user->key;
                         $ckey = str_replace('/', '', $ckey);
                     @endphp
-                    <a href="/download/aes/idcard/{{$user->id}}/{{$ckey}}" class="btn btn-primary btn-sm">Download</a>
+                    <a href="/downloads/aes/id_card/{{$user->id}}/{{$ckey}}" class="btn btn-primary btn-sm">Download</a>
                 </div>
             </div>
         </div>

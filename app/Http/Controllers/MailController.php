@@ -22,6 +22,17 @@ class MailController extends Controller
 
     public function create_inbox($filetype, $id)
     {
+        $mail = Mails::where('owner_user_id', $id)
+                ->where('client_user_id', Auth::user()->id)
+                ->where('filetype', $filetype)
+                ->first();
+
+    if ($mail) {
+        if ($mail->accepted) { 
+            $mail->accepted = false;
+            $mail->save();
+        }
+    } else {
         Mails::create([
             'owner_user_id' => $id,
             'client_user_id' => Auth::user()->id,
@@ -29,9 +40,11 @@ class MailController extends Controller
             'sym_key' => null,
             'iv' => null,
             'encrypted_data' => null,
+            'accepted' => false, 
         ]);
+    }
 
-        return redirect()->back();
+    return redirect()->back();
     }
 
     public function inbox()

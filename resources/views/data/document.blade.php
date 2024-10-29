@@ -55,7 +55,7 @@
                         $ckey = $user->key;
                         $ckey = str_replace('/', '', $ckey);
                     @endphp
-                    <a href="/download/aes/document/{{$user->id}}/{{$ckey}}" class="btn btn-primary btn-sm">Download</a>
+                    <a href="/downloads/aes/document/{{$user->id}}/{{$ckey}}" class="btn btn-primary btn-sm">Download</a>
                 </div>
             </div>
         </div>

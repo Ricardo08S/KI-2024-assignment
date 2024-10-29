@@ -64,15 +64,22 @@ class DataController extends Controller
         if (!in_array($type, ['id_card', 'document', 'video'])) {
             return abort(403, 'Invalid file type');
         }
+        
+        $typequery = null;
+        if ($type == 'id_card'){
+            $typequery = 'idcard';
+        } else {
+            $typequery = $type;
+        }
 
         $Acc = Mails::where('owner_user_id', $id)
             ->where('client_user_id', Auth::user()->id)
-            ->where('filetype', $type)
+            ->where('filetype', $typequery)
             ->where('accepted', true)
             ->first();
-        
+             
         if ((!$Acc && $id !== Auth::user()->id) || !$Acc) {
-            return abort(403);
+            return abort(403, 'Request is Not yet accepted');
         }
 
         Mails::where('owner_user_id', $id)
