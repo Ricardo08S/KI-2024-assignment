@@ -80,7 +80,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/mail/video/{main_key}/{client_key}', [MailController::class, 'encrypt_video'])->name('mail.video');
 
     Route::get('/user/{filetype}/{id}', [DataController::class, 'getUserData'])->name('identitas.download_req');
-    Route::get('/download/{algo}/{type}/{id}', [DataController::class, 'download'])->name('file.download_req');
+    Route::get('/downloads/{algo}/{type}/{id}', [DataController::class, 'download'])->name('file.download_req');
 });
 
 require __DIR__ . '/auth.php';
