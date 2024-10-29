@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('owner_user_id')->references('id')->on('users');
             $table->foreignId('client_user_id')->references('id')->on('users');
-            $table->boolean('accepted')->default(null);
+            $table->boolean('accepted')->default(false);
             $table->string('filetype');
             $table->string('sym_key')->nullable();
             $table->string('iv')->nullable();

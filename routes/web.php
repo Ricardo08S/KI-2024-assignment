@@ -52,11 +52,25 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/data/idcard/{id}', [DataController::class, 'idcard']);
     Route::get('/data/document/{id}', [DataController::class, 'document']);
     Route::get('/data/video/{id}', [DataController::class, 'video']);
+
+    Route::post('/home/data/firstname/{id}', [DataController::class, 'decrypt_asym']);
+    Route::post('/home/data/lastname/{id}', [DataController::class, 'decrypt_asym']);
+    Route::post('/home/data/nik/{id}', [DataController::class, 'decrypt_asym']);
+    Route::post('/home/data/id_card/{id}', [DataController::class, 'decrypt_asym']);
+    Route::post('/home/data/document/{id}', [DataController::class, 'decrypt_asym']);
+    Route::post('/home/data/video/{id}', [DataController::class, 'decrypt_asym']);
     
     Route::get('/inbox', [MailController::class, 'inbox']);
     Route::post('/inbox/accept/{id}', [MailController::class, 'response_inbox']);
     Route::delete('/inbox/reject/{id}', [MailController::class, 'destroy']);
     Route::post('/data/{filetype}/{id}', [MailController::class, 'create_inbox']);
+
+    Route::post('/mail/firstname/{main_key}/{client_key}', [MailController::class, 'encrypt_firstname']);
+    Route::post('/mail/lastname/{main_key}/{client_key}', [MailController::class, 'encrypt_lastname']);
+    Route::post('/mail/nik/{main_key}/{client_key}', [MailController::class, 'encrypt_nik']);
+    Route::post('/mail/idcard/{main_key}/{client_key}', [MailController::class, 'encrypt_idcard']);
+    Route::post('/mail/document/{main_key}/{client_key}', [MailController::class, 'encrypt_document']);
+    Route::post('/mail/video/{main_key}/{client_key}', [MailController::class, 'encrypt_video']);
 });
 
 require __DIR__ . '/auth.php';

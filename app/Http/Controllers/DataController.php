@@ -11,41 +11,50 @@ use Illuminate\Support\Facades\Auth;
 
 class DataController extends Controller
 {
+
+    public function decrypt_RSA(Request $request){
+        $private = Auth::user()->private_key;
+        $decrypted = null;
+        $success = openssl_private_decrypt(base64_decode($request->encsymkey), $decrypted, $private, OPENSSL_PKCS1_PADDING);
+
+        if ($success) {
+            $response = ['status' => 'success', 'decrypted' => $decrypted];
+        } else {
+            $response = ['status' => 'error', 'decrypted' => 'Failed to decrypt the symmetric key'];
+        }
+
+        return response()->json($response);
+    }
     public function firstname($id)
     {
-        $aes = Aes::where('user_id', Auth::user()->id)->get();
         $user = User::where('id', $id)->first();
         $aesuser = Aes::where('id', $id)->first();
-        return view('data.firstname', compact('aes', 'user', 'aesuser'));
+        return view('data.firstname', compact( 'user', 'aesuser'));
     }
 
     public function lastname($id)
     {
-        $aes = Aes::where('user_id', Auth::user()->id)->get();
         $user = User::where('id', $id)->first();
         $aesuser = Aes::where('id', $id)->first();
-        return view('data.lastname', compact('aes', 'user', 'aesuser'));
+        return view('data.lastname', compact('user', 'aesuser'));
     }
 
     public function nik($id)
     {
-        $aes = Aes::where('user_id', Auth::user()->id)->get();
         $user = User::where('id', $id)->first();
         $aesuser = Aes::where('id', $id)->first();
-        return view('data.nik', compact('aes', 'user', 'aesuser'));
+        return view('data.nik', compact('user', 'aesuser'));
     }
 
     public function idcard($id)
     {
-        $aes = Aes::where('user_id', Auth::user()->id)->get();
         $user = User::where('id', $id)->first();
         $aesuser = Aes::where('id', $id)->first();
-        return view('data.idcard', compact('aes', 'user', 'aesuser'));
+        return view('data.idcard', compact('user', 'aesuser'));
     }
 
     public function document($id)
     {
-        $aes = Aes::where('user_id', Auth::user()->id)->get();
         $user = User::where('id', $id)->first();
         $aesuser = Aes::where('id', $id)->first();
         return view('data.document', compact('aes', 'user', 'aesuser'));

@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
+use phpseclib3\Crypt\RSA;
 
 class RegisteredUserController extends Controller
 {
@@ -32,14 +33,22 @@ class RegisteredUserController extends Controller
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'password' => ['required', 'confirmed', Rules\Password::defaults()]
         ]);
+
+        $private = RSA::createKey(4096);
+        $public = $private->getPublicKey();
+
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'private_key' => $private,
+            'public_key' => $public
         ]);
+
+        // dd($private, $public);   
 
         event(new Registered($user));
 

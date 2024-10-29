@@ -22,6 +22,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'private_key',
+        'public_key'
     ];
 
     /**

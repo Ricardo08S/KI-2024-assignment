@@ -2,8 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ResponseMail;
 use App\Models\Mails;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Aes;
+use App\Models\Des;
+use App\Models\Rc4;
+use App\Models\User;
 use App\Http\Requests\StoremailRequest;
 use App\Http\Requests\UpdatemailRequest;
 use Illuminate\Support\Facades\Redirect;
@@ -13,6 +18,7 @@ class MailController extends Controller
     /**
      * Display a listing of the resource.
      */
+
     public function create_inbox($filetype, $id)
     {
         Mails::create([
@@ -64,5 +70,131 @@ class MailController extends Controller
         ]);
 
         return Redirect::to('/inbox');
+    }
+
+    public function accRequest($main_id, $client_id, $type) {
+        $inbox = Mails::where('owner_user_id', $main_id)
+        ->where('client_user_id', $client_id)->where('type', $type);
+        $inbox->update([
+            'accepted' => true
+        ]);
+        return;
+    }
+
+    public function encrypt_firstname($requested_id, $requesting_id) {
+        $requesting_user = User::find($requesting_id);
+        $public_key = $requesting_user->public_key;
+        
+        $requested_user = AES::find($requested_id);
+        $firstname_id = $requested_user->key;
+        $encrypted = null;
+        $this->accRequest($requested_id, $requesting_id, 'firstname');
+        $success = openssl_public_encrypt($firstname_id, $encrypted, $public_key, OPENSSL_PKCS1_PADDING);
+
+        $subject = 'Requested Key';
+
+        $body = base64_encode($encrypted);
+
+        Mails::to($requesting_user->email)->send(new ResponseMail($subject, $body));
+        
+        return redirect()->back();
+    }
+
+    public function encrypt_lastname($requested_id, $requesting_id) {
+        $requesting_user = User::find($requesting_id);
+        $public_key = $requesting_user->public_key;
+        
+        $requested_user = AES::find($requested_id);
+        $lastname_id = $requested_user->key;
+        $encrypted = null;
+        $this->accRequest($requested_id, $requesting_id, 'lastname');
+        $success = openssl_public_encrypt($lastname_id, $encrypted, $public_key, OPENSSL_PKCS1_PADDING);
+
+        $subject = 'Requested Key';
+
+        $body = base64_encode($encrypted);
+
+        Mails::to($requesting_user->email)->send(new ResponseMail($subject, $body));
+        
+        return redirect()->back();
+    }    
+    
+    public function encrypt_nik($requested_id, $requesting_id) {
+        $requesting_user = User::find($requesting_id);
+        $public_key = $requesting_user->public_key;
+        
+        $requested_user = AES::find($requested_id);
+        $nik_id = $requested_user->key;
+        $encrypted = null;
+        $this->accRequest($requested_id, $requesting_id, 'nik');
+        $success = openssl_public_encrypt($nik_id, $encrypted, $public_key, OPENSSL_PKCS1_PADDING);
+
+        $subject = 'Requested Key';
+
+        $body = base64_encode($encrypted);
+
+        Mails::to($requesting_user->email)->send(new ResponseMail($subject, $body));
+        
+        return redirect()->back();
+    }
+
+    public function encrypt_idcard($requested_id,  $requesting_id) {
+        $requesting_user = User::find($requesting_id);
+        $public_key = $requesting_user->public_key;
+        
+        $requested_user = AES::find($requested_id);
+        $id_card_id = $requested_user->key;
+        $encrypted = null;
+
+        $this->accRequest($requested_id, $requesting_id, 'idcard');
+        $success = openssl_public_encrypt($id_card_id, $encrypted, $public_key, OPENSSL_PKCS1_PADDING);
+
+        $subject = 'Requested Key';
+
+        $body = base64_encode($encrypted);
+
+        Mails::to($requesting_user->email)->send(new ResponseMail($subject, $body));
+        
+        return redirect()->back();
+    }
+
+    public function encrypt_document($requested_id,  $requesting_id) {
+        $requesting_user = User::find($requesting_id);
+        $public_key = $requesting_user->public_key;
+        
+        $requested_user = AES::find($requested_id);
+        $document_id = $requested_user->key;
+        $encrypted = null;
+
+        $this->accRequest($requested_id, $requesting_id, 'document');
+        $success = openssl_public_encrypt($document_id, $encrypted, $public_key, OPENSSL_PKCS1_PADDING);
+
+        $subject = 'Requested Key';
+
+        $body = base64_encode($encrypted);
+
+        Mails::to($requesting_user->email)->send(new ResponseMail($subject, $body));
+        
+        return redirect()->back();
+    }
+
+    public function encrypt_video($requested_id,  $requesting_id) {
+        $requesting_user = User::find($requesting_id);
+        $public_key = $requesting_user->public_key;
+        
+        $requested_user = AES::find($requested_id);
+        $video_id = $requested_user->key;
+        $encrypted = null;
+
+        $this->accRequest($requested_id, $requesting_id, 'video');
+        $success = openssl_public_encrypt($video_id, $encrypted, $public_key, OPENSSL_PKCS1_PADDING);
+
+        $subject = 'Requested Key';
+
+        $body = base64_encode($encrypted);
+
+        Mails::to($requesting_user->email)->send(new ResponseMail($subject, $body));
+        
+        return redirect()->back();
     }
 }
