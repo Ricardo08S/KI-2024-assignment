@@ -105,6 +105,8 @@ class MailController extends Controller
         $key = $requested_user->key;
         $iv_key = $requested_user->iv;
 
+        $requested_username = User::find($requested_id);
+
         $encrypted_key = null;
         $encrypted_iv_key = null;
         
@@ -120,11 +122,14 @@ class MailController extends Controller
         $encrypted_key_base64 = base64_encode($encrypted_key);
         $encrypted_iv_key_base64 = base64_encode($encrypted_iv_key);
 
-        $subject = 'Accepted Request to see '. $requested_user->name . '\'s Firstname Keys';
-        $body = json_encode([
-            'encrypted_key' => $encrypted_key_base64,
-            'encrypted_iv_key' => $encrypted_iv_key_base64
-        ]);
+        $subject = 'Accepted Request to see '. $requested_username->name . '\'s Firstname Keys';
+        $body = "<p>Hello " . $requesting_user->name . ",</p>";
+        $body .= "<p>You have been granted access to view the encrypted keys of " . $requested_username->name . ".</p>";
+        $body .= "<p>Here are the encrypted keys:</p>";
+        $body .= "<p><strong>Encrypted Key:</strong><br>" . $encrypted_key_base64 . "</p>";
+        $body .= "<p><strong>Encrypted IV Key:</strong><br>" . $encrypted_iv_key_base64 . "</p>";
+        $body .= "<p>Please keep these keys secure.</p>";
+        $body .= "<p>Best regards,<br>Your Application Team</p>";
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
@@ -138,6 +143,8 @@ class MailController extends Controller
         $requested_user = AES::find($requested_id);
         $key = $requested_user->key;
         $iv_key = $requested_user->iv;
+        
+        $requested_username = User::find($requested_id);
     
         $encrypted_key = null;
         $encrypted_iv_key = null;
@@ -154,11 +161,14 @@ class MailController extends Controller
         $encrypted_key_base64 = base64_encode($encrypted_key);
         $encrypted_iv_key_base64 = base64_encode($encrypted_iv_key);
     
-        $subject = 'Accepted Request to see '. $requested_user->name . '\'s Lastname Keys';
-        $body = json_encode([
-            'encrypted_key' => $encrypted_key_base64,
-            'encrypted_iv_key' => $encrypted_iv_key_base64
-        ]);
+        $subject = 'Accepted Request to see '. $requested_username->name . '\'s Lastname Keys';
+        $body = "<p>Hello " . $requesting_user->name . ",</p>";
+        $body .= "<p>You have been granted access to view the encrypted keys of " . $requested_username->name . ".</p>";
+        $body .= "<p>Here are the encrypted keys:</p>";
+        $body .= "<p><strong>Encrypted Key:</strong><br>" . $encrypted_key_base64 . "</p>";
+        $body .= "<p><strong>Encrypted IV Key:</strong><br>" . $encrypted_iv_key_base64 . "</p>";
+        $body .= "<p>Please keep these keys secure.</p>";
+        $body .= "<p>Best regards,<br>Your Application Team</p>";
     
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
     
@@ -173,6 +183,8 @@ class MailController extends Controller
         $requested_user = AES::find($requested_id);
         $key = $requested_user->key;
         $iv_key = $requested_user->iv;
+
+        $requested_username = User::find($requested_id);
 
         $encrypted_key = null;
         $encrypted_iv_key = null;
@@ -189,11 +201,14 @@ class MailController extends Controller
         $encrypted_key_base64 = base64_encode($encrypted_key);
         $encrypted_iv_key_base64 = base64_encode($encrypted_iv_key);
 
-        $subject = 'Accepted Request to see '. $requested_user->name . '\'s NIK Keys';
-        $body = json_encode([
-            'encrypted_key' => $encrypted_key_base64,
-            'encrypted_iv_key' => $encrypted_iv_key_base64
-        ]);
+        $subject = 'Accepted Request to see '. $requested_username->name . '\'s NIK Keys';
+        $body = "<p>Hello " . $requesting_user->name . ",</p>";
+        $body .= "<p>You have been granted access to view the encrypted keys of " . $requested_username->name . ".</p>";
+        $body .= "<p>Here are the encrypted keys:</p>";
+        $body .= "<p><strong>Encrypted Key:</strong><br>" . $encrypted_key_base64 . "</p>";
+        $body .= "<p><strong>Encrypted IV Key:</strong><br>" . $encrypted_iv_key_base64 . "</p>";
+        $body .= "<p>Please keep these keys secure.</p>";
+        $body .= "<p>Best regards,<br>Your Application Team</p>";
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
@@ -207,6 +222,8 @@ class MailController extends Controller
         $requested_user = AES::find($requested_id);
         $key = $requested_user->key;
         $iv_key = $requested_user->iv;
+        
+        $requested_username = User::find($requested_id);
     
         $encrypted_key = null;
         $encrypted_iv_key = null;
@@ -223,11 +240,14 @@ class MailController extends Controller
         $encrypted_key_base64 = base64_encode($encrypted_key);
         $encrypted_iv_key_base64 = base64_encode($encrypted_iv_key);
     
-        $subject = 'Accepted Request to see '. $requested_user->name . '\'s ID Card Keys';
-        $body = json_encode([
-            'encrypted_key' => $encrypted_key_base64,
-            'encrypted_iv_key' => $encrypted_iv_key_base64
-        ]);
+        $subject = 'Accepted Request to see '. $requested_username->name . '\'s ID Card Keys';
+        $body = "<p>Hello " . $requesting_user->name . ",</p>";
+        $body .= "<p>You have been granted access to view the encrypted keys of " . $requested_username->name . ".</p>";
+        $body .= "<p>Here are the encrypted keys:</p>";
+        $body .= "<p><strong>Encrypted Key:</strong><br>" . $encrypted_key_base64 . "</p>";
+        $body .= "<p><strong>Encrypted IV Key:</strong><br>" . $encrypted_iv_key_base64 . "</p>";
+        $body .= "<p>Please keep these keys secure.</p>";
+        $body .= "<p>Best regards,<br>Your Application Team</p>";
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
@@ -241,6 +261,8 @@ class MailController extends Controller
         $requested_user = AES::find($requested_id);
         $key = $requested_user->key;
         $iv_key = $requested_user->iv;
+        
+        $requested_username = User::find($requested_id);
     
         $encrypted_key = null;
         $encrypted_iv_key = null;
@@ -257,11 +279,14 @@ class MailController extends Controller
         $encrypted_key_base64 = base64_encode($encrypted_key);
         $encrypted_iv_key_base64 = base64_encode($encrypted_iv_key);
     
-        $subject = 'Accepted Request to see '. $requested_user->name . '\'s Document Keys';
-        $body = json_encode([
-            'encrypted_key' => $encrypted_key_base64,
-            'encrypted_iv_key' => $encrypted_iv_key_base64
-        ]);
+        $subject = 'Accepted Request to see '. $requested_username->name . '\'s Document Keys';
+        $body = "<p>Hello " . $requesting_user->name . ",</p>";
+        $body .= "<p>You have been granted access to view the encrypted keys of " . $requested_username->name . ".</p>";
+        $body .= "<p>Here are the encrypted keys:</p>";
+        $body .= "<p><strong>Encrypted Key:</strong><br>" . $encrypted_key_base64 . "</p>";
+        $body .= "<p><strong>Encrypted IV Key:</strong><br>" . $encrypted_iv_key_base64 . "</p>";
+        $body .= "<p>Please keep these keys secure.</p>";
+        $body .= "<p>Best regards,<br>Your Application Team</p>";
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
@@ -275,6 +300,8 @@ class MailController extends Controller
         $requested_user = AES::find($requested_id);
         $key = $requested_user->key;
         $iv_key = $requested_user->iv;
+        
+        $requested_username = User::find($requested_id);
 
         $encrypted_key = null;
         $encrypted_iv_key = null;
@@ -291,11 +318,14 @@ class MailController extends Controller
         $encrypted_key_base64 = base64_encode($encrypted_key);
         $encrypted_iv_key_base64 = base64_encode($encrypted_iv_key);
 
-        $subject = 'Accepted Request to see '. $requested_user->name . '\'s Video Keys';
-        $body = json_encode([
-            'encrypted_key' => $encrypted_key_base64,
-            'encrypted_iv_key' => $encrypted_iv_key_base64
-        ]);
+        $subject = 'Accepted Request to see '. $requested_username->name . '\'s Video Keys';
+        $body = "<p>Hello " . $requesting_user->name . ",</p>";
+        $body .= "<p>You have been granted access to view the encrypted keys of " . $requested_username->name . ".</p>";
+        $body .= "<p>Here are the encrypted keys:</p>";
+        $body .= "<p><strong>Encrypted Key:</strong><br>" . $encrypted_key_base64 . "</p>";
+        $body .= "<p><strong>Encrypted IV Key:</strong><br>" . $encrypted_iv_key_base64 . "</p>";
+        $body .= "<p>Please keep these keys secure.</p>";
+        $body .= "<p>Best regards,<br>Your Application Team</p>";
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         

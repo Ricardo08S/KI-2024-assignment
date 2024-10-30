@@ -92,7 +92,7 @@
                 },
                 success: function(response) {
                     console.log(response);
-                    document.getElementById('outputIvTextarea').value = response.decrypted;
+                    document.getElementById('outputTextarea').value = response.decrypted;
                 },
                 error: function(error) {
                     if (error.status === 500) { 
