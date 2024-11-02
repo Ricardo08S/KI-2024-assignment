@@ -129,7 +129,6 @@ class MailController extends Controller
         $body .= "<p><strong>Encrypted Key:</strong><br>" . $encrypted_key_base64 . "</p>";
         $body .= "<p><strong>Encrypted IV Key:</strong><br>" . $encrypted_iv_key_base64 . "</p>";
         $body .= "<p>Please keep these keys secure.</p>";
-        $body .= "<p>Best regards,<br>Your Application Team</p>";
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
@@ -168,7 +167,6 @@ class MailController extends Controller
         $body .= "<p><strong>Encrypted Key:</strong><br>" . $encrypted_key_base64 . "</p>";
         $body .= "<p><strong>Encrypted IV Key:</strong><br>" . $encrypted_iv_key_base64 . "</p>";
         $body .= "<p>Please keep these keys secure.</p>";
-        $body .= "<p>Best regards,<br>Your Application Team</p>";
     
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
     
@@ -208,7 +206,6 @@ class MailController extends Controller
         $body .= "<p><strong>Encrypted Key:</strong><br>" . $encrypted_key_base64 . "</p>";
         $body .= "<p><strong>Encrypted IV Key:</strong><br>" . $encrypted_iv_key_base64 . "</p>";
         $body .= "<p>Please keep these keys secure.</p>";
-        $body .= "<p>Best regards,<br>Your Application Team</p>";
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
@@ -247,7 +244,6 @@ class MailController extends Controller
         $body .= "<p><strong>Encrypted Key:</strong><br>" . $encrypted_key_base64 . "</p>";
         $body .= "<p><strong>Encrypted IV Key:</strong><br>" . $encrypted_iv_key_base64 . "</p>";
         $body .= "<p>Please keep these keys secure.</p>";
-        $body .= "<p>Best regards,<br>Your Application Team</p>";
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
@@ -286,7 +282,6 @@ class MailController extends Controller
         $body .= "<p><strong>Encrypted Key:</strong><br>" . $encrypted_key_base64 . "</p>";
         $body .= "<p><strong>Encrypted IV Key:</strong><br>" . $encrypted_iv_key_base64 . "</p>";
         $body .= "<p>Please keep these keys secure.</p>";
-        $body .= "<p>Best regards,<br>Your Application Team</p>";
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
@@ -325,7 +320,6 @@ class MailController extends Controller
         $body .= "<p><strong>Encrypted Key:</strong><br>" . $encrypted_key_base64 . "</p>";
         $body .= "<p><strong>Encrypted IV Key:</strong><br>" . $encrypted_iv_key_base64 . "</p>";
         $body .= "<p>Please keep these keys secure.</p>";
-        $body .= "<p>Best regards,<br>Your Application Team</p>";
 
         Mail::to($requesting_user->email)->send(new ResponseMail($subject, $body));
         
