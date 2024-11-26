@@ -5,6 +5,8 @@ use App\Http\Controllers\DataController;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\FileEncryptionController;
+use App\Http\Controllers\PDFController;
+
 
 Route::get('/', function () {
     return view('landing_page');
@@ -81,6 +83,8 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/user/{filetype}/{id}', [DataController::class, 'getUserData'])->name('identitas.download_req');
     Route::get('/downloads/{algo}/{type}/{id}', [DataController::class, 'download'])->name('file.download_req');
+
+    Route::get('/sign/{id}', [PDFController::class, 'sign']);
 });
 
 require __DIR__ . '/auth.php';
