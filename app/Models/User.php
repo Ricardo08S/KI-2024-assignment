@@ -23,7 +23,8 @@ class User extends Authenticatable
         'email',
         'password',
         'private_key',
-        'public_key'
+        'public_key',
+        'is_signed'
     ];
 
     /**

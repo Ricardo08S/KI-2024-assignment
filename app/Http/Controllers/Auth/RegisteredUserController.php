@@ -45,7 +45,8 @@ class RegisteredUserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'private_key' => $private,
-            'public_key' => $public
+            'public_key' => $public,
+            'is_signed' => 0
         ]);
 
         event(new Registered($user));

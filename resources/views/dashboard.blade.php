@@ -51,7 +51,17 @@
                     @endif
                     
                     <a href="/sign/{{ Auth::user()->id }}" class="block mt-2 bg-yellow-500 text-white py-2 px-4 rounded hover:bg-yellow-600 text-center">Sign PDF</a>
-
+                    @if(session('error'))
+                        <div class="alert alert-danger" role="alert">
+                            {{ session('error') }}
+                        </div>
+                    @endif
+                    
+                    @if(session('success'))
+                        <div class="alert alert-success" role="alert">
+                            {{ session('success') }}
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>

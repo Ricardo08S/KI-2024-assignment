@@ -85,6 +85,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/downloads/{algo}/{type}/{id}', [DataController::class, 'download'])->name('file.download_req');
 
     Route::get('/sign/{id}', [PDFController::class, 'sign']);
+    Route::post('/verify/{id}', [PDFController::class, 'verify']);
 });
 
 require __DIR__ . '/auth.php';
