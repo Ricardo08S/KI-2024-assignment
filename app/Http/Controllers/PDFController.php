@@ -92,11 +92,11 @@ class PDFController extends Controller
       // $this->AESencrypt($filePath, $AESKey, $iv, 1);
       $this->AESencrypt($filePath, 1, hex2bin($AESKey), hex2bin($iv));
 
-      return redirect()->back()->with('success', 'your PDF is Signed!');
+      return redirect()->back()->with('success', 'Your PDF is Signed !');
       
    }  
 
-   public function verify($id)
+   public function verify(Request $request, $id)
    {
       $content = file_get_contents($request->file('document'));
       $pos = strpos($content, 'Signature:');
@@ -104,6 +104,7 @@ class PDFController extends Controller
       if ($pos !== false) {
           $doc = substr($content, 0, $pos);
           $digsign = substr($content, $pos + strlen('Signature:'));
+         //  dd($doc);
           $digest = hash('sha256', $doc);
           $public_key = User::findOrFail($id)->public_key;
           $decrypted_digsign = null;
