@@ -50,18 +50,19 @@
                         </div>
                     @endif
                     
-                    <a href="/sign/{{ Auth::user()->id }}" class="block mt-2 bg-yellow-500 text-white py-2 px-4 rounded hover:bg-yellow-600 text-center">Sign PDF</a>
+                    <a href="/sign/{{ Auth::user()->id }}" class="block mt-4 bg-yellow-500 text-white py-2 px-4 rounded hover:bg-yellow-600 text-center">Sign PDF</a>
                     @if(session('error'))
-                        <div class="alert alert-danger" role="alert">
+                        <div class="alert alert-danger bg-red-500 text-white p-4 mt-4 rounded-lg text-center" role="alert">
                             {{ session('error') }}
                         </div>
                     @endif
-                    
+
                     @if(session('success'))
-                        <div class="alert alert-success" role="alert">
+                        <div class="alert alert-success bg-green-400 text-white p-4 mt-4 rounded-lg text-center" role="alert">
                             {{ session('success') }}
                         </div>
                     @endif
+
                 </div>
             </div>
         </div>

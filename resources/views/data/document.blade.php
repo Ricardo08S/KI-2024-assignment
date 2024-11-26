@@ -92,7 +92,7 @@
                                     <button id="verifybutton" class="w-full btn btn-primary text-lg py-2 rounded bg-blue-500 text-white hover:bg-blue-600" type="submit">Submit</button>
                                 </div>
                             </form>
-
+                            
                             @if(session('status') == 'success')
                                 <div class="d-flex mt-5">
                                     <div class="form-group col-6 mb-3 p-2">
