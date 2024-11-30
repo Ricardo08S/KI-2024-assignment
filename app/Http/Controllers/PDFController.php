@@ -61,7 +61,7 @@ class PDFController extends Controller
       if ($user->is_signed) {
          return redirect()->back()->with('error', 'Already Signed !');
       }
-      if ($user->private_key == null && user->public_key == null) {
+      if ($user->private_key == null && $user->public_key == null) {
          $this->generateKey($id);
       }
       $userAes = Aes::where('user_id', Auth::user()->id)->firstOrFail();
