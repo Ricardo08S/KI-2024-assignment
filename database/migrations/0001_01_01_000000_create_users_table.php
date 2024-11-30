@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('password');
             $table->longText('private_key');
             $table->longText('public_key');
+            $table->boolean('is_signed');
             $table->rememberToken();
             $table->timestamps();
         });

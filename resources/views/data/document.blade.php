@@ -73,9 +73,57 @@
                     @endphp
                     <a href="/downloads/aes/document/{{$user->id}}/{{$ckey}}" class="w-full btn btn-primary text-lg py-2 rounded bg-blue-500 text-white hover:bg-blue-600">Download</a>
                 </div>
+
+                <div class="mb-6 p-4 bg-gray-100 rounded-lg text-center">
+                <div id="mycard" class="d-flex justify-content-center">
+                <div class="card mt-3 mb-5 col-lg-11 mx-3">
+                    <div class="card-body">
+                        <div class="d-flex flex-column">
+                            <form action="/verify/{{(int)$aesuser->id}}" method="post" enctype="multipart/form-data">
+                                @csrf
+                                <div class="form-group mb-3 p-2">
+                                    <label class="w-full rounded block font-bold mb-2 text-lg" style="font-size: 20px;">Verify Document</label>
+                                    <input type="file" class="form-control" name="document" required>
+                                    @error('document')
+                                    <div class="alert alert-danger fs-6 text">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="d-flex justify-content-end">
+                                    <button id="verifybutton" class="w-full btn btn-primary text-lg py-2 rounded bg-blue-500 text-white hover:bg-blue-600" type="submit">Submit</button>
+                                </div>
+                            </form>
+                            
+                            @if(session('status') == 'success')
+                                <div class="d-flex mt-5">
+                                    <div class="form-group col-6 mb-3 p-2">
+                                        <label class="block font-bold mb-2 text-lg" style="font-size: 20px;">Digest from Document</label>
+                                        <textarea class="w-full border rounded-lg p-3 mb-4" rows="2" readonly>{{session('digest')}}</textarea>
+                                    </div>
+                                    <div class="form-group col-6 mb-3 p-2">
+                                        <label class="block font-bold mb-2 text-lg" style="font-size: 20px;">Decrypted Digital Signature</label>
+                                        <textarea class="w-full border rounded-lg p-3 mb-4" rows="2" readonly>{{session('decrypted_digsign')}}</textarea>
+                                    </div>
+                                </div>
+                                @if(session('digest') == session('decrypted_digsign'))
+                                <div class="alert alert-success" role="alert">Digest and decrypted digital signature are the same! The document is verified.</div>
+                                @else
+                                <div class="alert alert-danger" role="alert">Digest and decrypted digital signature are not the same! Something in the document has changed.</div>
+                                @endif
+                            @elseif(session('status') == 'failed')
+                            <div class="alert alert-danger" role="alert">{{session('message')}}</div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+                    </div>
+                </div>
+            </div>
+
+    
+
 </x-app-layout>
 
 <script>
